@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaraya cabana shell</title>
+<meta name="claude:search" content="An interactive 3D web model of a teardrop-shaped concrete shell cabana, rebuilt from a Grasshopper definition in Three.js. Sliders change the eleven profile radii, the entrance arch, the windows and the wall thickness, and the shell updates live with thickness and printability colour maps. It looks like a parametric design configurator, with a 3D viewport beside a control panel and a draggable elevation sketch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1d20);--stage:light-dark(#e7e5e0,#131517);--ink:light-dark(#15171a,#ecebe7);--mute:light-dark(#5d6168,#9ea2a8);--line:light-dark(#e2e0db,#2e3236);--bar:#15171a;--gold:#f2b600;--goldink:light-dark(#8a6400,#f2c94c);--field:light-dark(#f3f2ee,#25282c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;margin:0;line-height:1.05}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--bar);color:#f4f2ec;padding:14px clamp(16px,3vw,28px);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}
+header h1{font-size:clamp(24px,3.2vw,34px)}
+header h1 b{color:var(--gold);font-weight:700}
+header p{margin:0;color:#b9b7b0;font-size:14px;max-width:62ch}
+</style>
+<header>
+  <h1>Adaraya cabana <b>·</b> parametric shell</h1>
+  <p>Grasshopper definition <i>galapagos optimization.gh</i> rebuilt for the web: 11 profile radii are revolved into a teardrop, then cut by the entrance arch and four windows.</p>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:calc(100vh - 74px);min-height:560px}
+.stage{position:relative;background:var(--stage);overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.legend{position:absolute;left:16px;top:16px;background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;max-width:240px;backdrop-filter:blur(6px)}
+.legend h3{font-size:14px;margin-bottom:6px}
+.ramp{height:10px;border-radius:5px;background:linear-gradient(90deg,#fffdf2,#ffe680,#ffc700,#e8a400);border:1px solid var(--line)}
+.ramp+div{display:flex;justify-content:space-between;color:var(--mute);margin-top:3px}
+.sw{display:flex;align-items:center;gap:8px;margin:2px 0}.sw i{width:12px;height:12px;border-radius:3px;flex:none}
+.views{position:absolute;left:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:6px}
+.views button,.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 14px;height:36px;cursor:pointer;font-size:14px}
+.views button:hover,.chip:hover{border-color:var(--gold)}
+.hint{position:absolute;right:16px;bottom:16px;color:var(--mute);font-size:13px;text-align:right}
+aside{border-left:1px solid var(--line);overflow-y:auto;background:var(--bg)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);height:auto}.stage{height:62vh;min-height:380px}aside{border-left:0;border-top:1px solid var(--line);overflow:visible}.hint{display:none}}
+</style>
+<main>
+  <div class="stage" id="stage">
+    <div id="loading">Loading 3D viewer…</div>
+    <div class="legend" id="legend"></div>
+    <div class="views">
+      <button data-v="persp">3D</button><button data-v="front">Front</button><button data-v="side">Side</button><button data-v="back">Back</button><button data-v="top">Top</button>
+    </div>
+    <div class="hint">Drag to orbit · scroll to zoom · right-drag to pan</div>
+  </div>
+
+  <style>
+  aside section{padding:18px 20px;border-bottom:1px solid var(--line)}
+  aside h2{font-size:19px;margin-bottom:4px}
+  aside .sub{color:var(--mute);font-size:13px;margin:0 0 12px}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
+  .stats div{font-size:12.5px;color:var(--mute)}
+  .stats b{display:block;font:700 22px/1.1 "Red Hat Display",sans-serif;color:var(--ink)}
+  .stats .k b{color:var(--goldink)}
+  .ref{font-size:13px;color:var(--mute);margin:12px 0 0}
+  </style>
+  <aside>
+    <section>
+      <h2>Live figures</h2>
+      <div class="stats" id="stats"></div>
+      <p class="ref">Karamba results at the Grasshopper defaults (analysis runs only in Grasshopper): max displacement 0.075 cm, peak utilisation 0.79, mass 74.9 t. Mass here uses 2,340 kg/m³, which matches that 74.9 t at the default settings.</p>
+    </section>
+
+    <style>
+    .elev{background:var(--field);border-radius:10px;padding:6px;margin-bottom:12px}
+    .elev svg{display:block;width:100%;height:auto;touch-action:none}
+    .row{display:grid;grid-template-columns:96px minmax(0,1fr) 64px;align-items:center;gap:10px;margin:2px 0}
+    .row label{font-size:13.5px;color:var(--mute)}
+    .row label b{color:var(--ink);font-weight:600}
+    .row output{font-size:13.5px;text-align:right;font-variant-numeric:tabular-nums}
+    input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;cursor:pointer}
+    input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+    input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+    input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--gold);border:2px solid var(--bar)}
+    input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--gold);border:2px solid var(--bar)}
+    details{margin-top:8px}
+    summary{cursor:pointer;font-weight:600;font-size:15px;padding:8px 0;min-height:44px;display:flex;align-items:center}
+    .tog{display:flex;align-items:center;gap:10px;min-height:40px;font-size:14.5px;cursor:pointer}
+    .tog input{width:18px;height:18px;accent-color:var(--gold)}
+    .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px}
+    .seg button{border:0;background:transparent;height:40px;cursor:pointer;font-size:14px}
+    .seg button[aria-pressed=true]{background:var(--bar);color:#f4f2ec}
+    .acts{display:flex;flex-wrap:wrap;gap:8px}
+    .acts .chip{height:40px}
+    #copied{font-size:13px;color:var(--mute);margin-top:8px;min-height:1em}
+    textarea{width:100%;font:13px/1.4 ui-monospace,monospace;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:8px}
+    </style>
+    <section>
+      <h2>Teardrop profile</h2>
+      <p class="sub">The 11 sliders from the "teardorp shape" group: the radius of each profile point, in mm. Drag the gold points in the elevation or use the sliders.</p>
+      <div class="elev"><svg id="elev" viewBox="0 0 400 420" aria-label="Front elevation with draggable profile and arch points"></svg></div>
+      <div id="profRows"></div>
+    </section>
+
+    <section>
+      <h2>Openings</h2>
+      <p class="sub">The entrance arch (front) and the window tubes (back and sides).</p>
+      <label class="tog"><input type="checkbox" id="archOn" checked> Entrance arch cut</label>
+      <div id="winToggles"></div>
+      <details>
+        <summary>Arch shape (w1–w7, apex)</summary>
+        <div id="archRows"></div>
+      </details>
+    </section>
+
+    <section>
+      <h2>Wall thickness</h2>
+      <p class="sub">Karamba's Shell Var thickness, remapped linearly from the base ring to the top ring. The 3D wall is drawn at this real thickness; turn on the section cut to see it in profile.</p>
+      <div id="thRows"></div>
+    </section>
+
+    <section>
+      <h2>Display</h2>
+      <div class="seg" role="group" aria-label="Colour mode">
+        <button data-m="0" aria-pressed="true">Thickness</button><button data-m="1" aria-pressed="false">Printability</button><button data-m="2" aria-pressed="false">Concrete</button>
+      </div>
+      <label class="tog"><input type="checkbox" id="secOn"> Section cut (half shell)</label>
+      <label class="tog"><input type="checkbox" id="crvOn" checked> Profile curve and control points</label>
+      <label class="tog"><input type="checkbox" id="figOn" checked> Floor slab at ±0.00 and scale figure</label>
+      <label class="tog"><input type="checkbox" id="rotOn"> Auto-rotate</label>
+    </section>
+
+    <section>
+      <div class="acts">
+        <button class="chip" id="reset">Reset to Grasshopper values</button>
+        <button class="chip" id="copy">Copy slider values</button>
+      </div>
+      <div id="copied"></div>
+    </section>
+  </aside>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+// ---- geometry core (mirrors the Grasshopper definition) ----
+const GH = {
+  profZ: [-1500,-500,500,1500,2500,3500,4500,5500,6500,7500,8150],
+  profR: [3207,3786,4047,4105,3990,3663,3229,2717.514,2171,1625,1275],
+  archZ: [-1500,-500,0,1000,3000,5000,5900],
+  archW: [2710,2952,3018,3047,2719,1586,658],
+  apex: 6380,
+  base: 27, top: 12,
+  tubes: [ // order = cut order in GH (window 1..4)
+    {z:3730,r:750,a:180},{z:540,r:750,a:180},{z:4000,r:450,a:124},{z:4000,r:475,a:236}
+  ]
+};
+
+// natural cubic spline through 2D points, chord-length parameters
+function spline(pts){
+  const n = pts.length, t=[0];
+  for(let i=1;i<n;i++) t.push(t[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])||t[i-1]+1e-6);
+  const coef = d=>{
+    const y=pts.map(p=>p[d]), h=[], a=new Array(n).fill(0), b=new Array(n).fill(0), c=new Array(n).fill(0), r=new Array(n).fill(0), m=new Array(n).fill(0);
+    for(let i=0;i<n-1;i++) h.push(Math.max(t[i+1]-t[i],1e-6));
+    b[0]=1;b[n-1]=1;
+    for(let i=1;i<n-1;i++){a[i]=h[i-1];b[i]=2*(h[i-1]+h[i]);c[i]=h[i];r[i]=6*((y[i+1]-y[i])/h[i]-(y[i]-y[i-1])/h[i-1]);}
+    for(let i=1;i<n;i++){const w=a[i]/b[i-1];b[i]-=w*c[i-1];r[i]-=w*r[i-1];}
+    m[n-1]=r[n-1]/b[n-1];
+    for(let i=n-2;i>=0;i--) m[i]=(r[i]-c[i]*m[i+1])/b[i];
+    return {y,h,m};
+  };
+  const X=coef(0), Y=coef(1), L=t[n-1];
+  function ev(C,i,s,der){
+    const h=C.h[i], A=(t[i+1]-s)/h, B=(s-t[i])/h, m=C.m;
+    if(!der) return A*C.y[i]+B*C.y[i+1]+((A*A*A-A)*m[i]+(B*B*B-B)*m[i+1])*h*h/6;
+    return (C.y[i+1]-C.y[i])/h+(-(3*A*A-1)*m[i]+(3*B*B-1)*m[i+1])*h/6;
+  }
+  return {L, at(s){ // s in [0,L]
+    let i=0; while(i<n-2 && s>t[i+1]) i++;
+    return [ev(X,i,s),ev(Y,i,s),ev(X,i,s,1),ev(Y,i,s,1)];
+  }};
+}
+
+// half-width table of the arch opening as a function of z
+const ARCH_N = 128;
+function archTable(archW, archZ, apex){
+  const pts = archW.map((w,i)=>[w,archZ[i]]).concat([[0,apex]]);
+  const sp = spline(pts), poly=[];
+  for(let k=0;k<=400;k++){const p=sp.at(sp.L*k/400); poly.push([p[0],p[1]]);}
+  let z0=Infinity,z1=-Infinity; poly.forEach(p=>{z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1]);});
+  const tab=new Float32Array(ARCH_N);
+  for(let j=0;j<ARCH_N;j++){
+    const z=z0+(z1-z0)*j/(ARCH_N-1); let w=0;
+    for(let k=0;k<poly.length-1;k++){
+      const a=poly[k],b=poly[k+1];
+      if((z-a[1])*(z-b[1])<=0 && a[1]!==b[1]){const f=(z-a[1])/(b[1]-a[1]); w=Math.max(w,Math.abs(a[0]+f*(b[0]-a[0])));}
+    }
+    tab[j]=w;
+  }
+  return {tab,z0,z1,poly};
+}
+
+function isCut(x,y,z,S){ // Rhino coords, mm
+  if(S.archOn && y<0 && z>=S.arch.z0 && z<=S.arch.z1){
+    const f=(z-S.arch.z0)/(S.arch.z1-S.arch.z0)*(ARCH_N-1), j=Math.min(Math.floor(f),ARCH_N-2), u=f-j;
+    if(Math.abs(x) < S.arch.tab[j]*(1-u)+S.arch.tab[j+1]*u) return true;
+  }
+  for(let i=0;i<S.tubes.length;i++){
+    const T=S.tubes[i]; if(!T.on) continue;
+    const a=T.a*Math.PI/180, dx=Math.sin(a), dy=-Math.cos(a);
+    const t=x*dx+y*dy; if(t<0||t>5000) continue;
+    const s=x*Math.cos(a)+y*Math.sin(a), dz=z-T.z;
+    if(s*s+dz*dz<T.r*T.r) return true;
+  }
+  return false;
+}
+
+
+
+
+// ---------- state ----------
+const KEY='adaraya-shell-v1';
+const fresh=()=>({profR:GH.profR.slice(),archW:GH.archW.slice(),apex:GH.apex,base:GH.base,top:GH.top,archOn:true,win:[true,true,true,true],mode:0,sec:false,crv:true,fig:true,rot:false,solid:true,exag:1});
+let st=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.profR&&s.profR.length===11)st=Object.assign(st,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const $=id=>document.getElementById(id);
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+
+// ---------- controls ----------
+const WIN=['Window 1 · back, high','Window 2 · back, low','Window 3 · side, 124°','Window 4 · side, 236°'];
+function row(id,label,min,max,step,val,unit){
+  return `<div class="row"><label for="${id}">${label}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}o">${fmt(val)}${unit}</output></div>`;
+}
+$('profRows').innerHTML=GH.profZ.map((z,i)=>row('r'+i,`<b>r${i+1}</b> · z ${(z/1000).toFixed(2)} m`,0,10000,1,st.profR[i],'')).join('');
+$('archRows').innerHTML=GH.archZ.map((z,i)=>row('w'+i,`<b>w${i+1}</b> · z ${(z/1000).toFixed(2)} m`,0,10000,1,st.archW[i],'')).join('')+row('apex','<b>apex</b> height',4000,8000,1,st.apex,'');
+$('thRows').innerHTML=row('base','<b>base</b> (cm)',12,40,0.5,st.base,'')+row('top','<b>top</b> (cm)',12,30,0.5,st.top,'')+`<label class="tog"><input type="checkbox" id="solidOn" ${st.solid?'checked':''}> Show the wall as a solid</label>`+row('exag','<b>exaggerate</b>',1,4,0.5,st.exag,'×');
+$('winToggles').innerHTML=WIN.map((w,i)=>`<label class="tog"><input type="checkbox" id="win${i}" ${st.win[i]?'checked':''}> ${w}</label>`).join('');
+
+function syncInputs(){
+  st.profR.forEach((v,i)=>{$('r'+i).value=v;$('r'+i+'o').textContent=fmt(v);});
+  st.archW.forEach((v,i)=>{$('w'+i).value=v;$('w'+i+'o').textContent=fmt(v);});
+  $('apex').value=st.apex;$('apexo').textContent=fmt(st.apex);
+  $('base').value=st.base;$('baseo').textContent=fmt(st.base,1);
+  $('top').value=st.top;$('topo').textContent=fmt(st.top,1);$('solidOn').checked=st.solid;$('exag').value=st.exag;$('exago').textContent=fmt(st.exag,1)+'×';
+  $('archOn').checked=st.archOn;st.win.forEach((w,i)=>$('win'+i).checked=w);
+  $('secOn').checked=st.sec;$('crvOn').checked=st.crv;$('figOn').checked=st.fig;$('rotOn').checked=st.rot;
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===st.mode));
+}
+
+// ---------- derived geometry ----------
+let prof,arch,S;
+function derive(){
+  prof=spline(st.profR.map((r,i)=>[Math.max(r,1),GH.profZ[i]]));
+  arch=archTable(st.archW,GH.archZ,st.apex);
+  S={archOn:st.archOn,arch,tubes:GH.tubes.map((t,i)=>({...t,on:st.win[i]}))};
+}
+
+// ---------- elevation sketch ----------
+const svg=$('elev'),SV={x0:-5000,x1:5000,z0:-1900,z1:8700};
+const sx=x=>(x-SV.x0)/(SV.x1-SV.x0)*400, sz=z=>420-(z-SV.z0)/(SV.z1-SV.z0)*420;
+const ix=px=>SV.x0+px/400*(SV.x1-SV.x0), iz=py=>SV.z0+(420-py)/420*(SV.z1-SV.z0);
+function thick(z){return st.base+(z+1500)/9650*(st.top-st.base);}
+function drawElev(){
+  const N=160,outR=[],inR=[];
+  for(let k=0;k<=N;k++){const p=prof.at(prof.L*k/N),l=Math.hypot(p[2],p[3])||1,t=thick(p[1])*10;
+    outR.push([p[0],p[1]]);inR.push([p[0]-p[3]/l*t,p[1]+p[2]/l*t]);}
+  const path=(a,m)=>a.map((p,i)=>(i?'L':'M')+sx(m*p[0]).toFixed(1)+' '+sz(p[1]).toFixed(1)).join('');
+  const wall=m=>path(outR,m)+path(inR.slice().reverse(),m).replace('M','L')+'Z';
+  const ar=arch.poly, archD=path(ar,1)+path(ar.slice().reverse(),-1).replace('M','L');
+  let h=`<line x1="0" x2="400" y1="${sz(-1500)}" y2="${sz(-1500)}" stroke="currentColor" opacity=".35"/>`;
+  h+=`<line x1="${sx(0)}" x2="${sx(0)}" y1="6" y2="414" stroke="currentColor" opacity=".2" stroke-dasharray="4 4"/>`;
+  h+=`<line x1="${sx(-4000)}" x2="${sx(4000)}" y1="${sz(0)}" y2="${sz(0)}" stroke="currentColor" opacity=".25" stroke-dasharray="2 4"/>`;
+  h+=`<path d="${wall(1)}" fill="#e8a400" opacity=".9"/><path d="${wall(-1)}" fill="#e8a400" opacity=".9"/>`;
+  if(st.archOn) h+=`<path d="${archD}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+  h+=`<text x="${sx(0)+6}" y="${sz(0)-5}" font-size="11" fill="currentColor" opacity=".6">±0.00</text>`;
+  h+=`<text x="6" y="${sz(-1500)-5}" font-size="11" fill="currentColor" opacity=".6">base −1.50</text>`;
+  st.profR.forEach((r,i)=>{h+=`<circle class="pt" data-k="r" data-i="${i}" cx="${sx(r)}" cy="${sz(GH.profZ[i])}" r="7" fill="#f2b600" stroke="#15171a" stroke-width="1.5" style="cursor:ew-resize"/>`;});
+  if(st.archOn){
+    st.archW.forEach((w,i)=>{h+=`<circle class="pt" data-k="w" data-i="${i}" cx="${sx(w)}" cy="${sz(GH.archZ[i])}" r="6" fill="var(--bg)" stroke="currentColor" stroke-width="1.5" style="cursor:ew-resize"/>`;});
+    h+=`<circle class="pt" data-k="a" cx="${sx(0)}" cy="${sz(st.apex)}" r="6" fill="var(--bg)" stroke="currentColor" stroke-width="1.5" style="cursor:ns-resize"/>`;
+  }
+  h+=`<text x="394" y="16" font-size="11" text-anchor="end" fill="currentColor" opacity=".6">gold = profile · white = arch</text>`;
+  svg.innerHTML=h;
+}
+let drag=null;
+svg.addEventListener('pointerdown',e=>{const t=e.target.closest('.pt');if(!t)return;drag={k:t.dataset.k,i:+t.dataset.i};svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{
+  if(!drag)return;const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*400,py=(e.clientY-r.top)/r.height*420;
+  const cl=(v,a,b)=>Math.round(Math.min(b,Math.max(a,v)));
+  if(drag.k==='r') st.profR[drag.i]=cl(ix(px),0,10000);
+  else if(drag.k==='w') st.archW[drag.i]=cl(ix(px),0,10000);
+  else st.apex=cl(iz(py),4000,8000);
+  syncInputs();update();
+});
+const endDrag=()=>{if(drag){drag=null;save();}};
+svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);
+
+// ---------- stats ----------
+function stats(){
+  const NU=220,NV=180;let area=0,vol=0,cls=[0,0,0],H=0,Rmax=0;
+  for(let i=0;i<NU;i++){const p=prof.at(prof.L*(i+.5)/NU),l=Math.hypot(p[2],p[3])||1,ds=prof.L/NU*l;
+    Rmax=Math.max(Rmax,p[0]);const lean=Math.asin(Math.min(1,Math.abs(p[2])/l))*180/Math.PI,c=lean<20?0:lean<30?1:2;
+    for(let j=0;j<NV;j++){const th=2*Math.PI*(j+.5)/NV;if(isCut(p[0]*Math.cos(th),p[0]*Math.sin(th),p[1],S))continue;
+      const dA=ds*p[0]*2*Math.PI/NV;area+=dA;vol+=dA*thick(p[1])*10;cls[c]+=dA;}}
+  const z0=Math.min(...GH.profZ),z1=Math.max(...GH.profZ);H=z1-z0;
+  const it=[['Height',fmt(H/1000,2)+' m'],['Max diameter',fmt(2*Rmax/1000,2)+' m'],['Surface',fmt(area/1e6,1)+' m²'],
+    ['Concrete',fmt(vol/1e9,1)+' m³'],['Mass',fmt(vol/1e9*2.34,1)+' t'],['Lean under 20°',fmt(cls[0]/area*100,0)+'%']];
+  $('stats').innerHTML=it.map((x,i)=>`<div class="${i>3?'k':''}"><b>${x[1]}</b>${x[0]}</div>`).join('');
+}
+
+// ---------- legend ----------
+function legend(){
+  const lo=Math.min(st.base,st.top),hi=Math.max(st.base,st.top);
+  const L=[
+    `<h3>Wall thickness (cm)</h3><div class="ramp"></div><div><span>${fmt(lo,1)}</span><span>${fmt(hi,1)}</span></div>`,
+    `<h3>Printability: lean from vertical</h3><div class="sw"><i style="background:#00ff51"></i>under 20° · prints freely</div><div class="sw"><i style="background:#ffea00"></i>20–30° · needs care</div><div class="sw"><i style="background:#ff2a1a"></i>over 30° · overhang risk</div>`,
+    `<h3>Concrete</h3><div style="color:var(--mute)">Shown with 20 mm print layers</div>`];
+  $('legend').innerHTML=L[st.mode];
+}
+
+// ---------- 3D ----------
+let ready=false,mesh,geo,geoIn,inner,matSolid,rims,walls,U,crvLine,crvPts=[],slab,fig,renderer,scene,camera,controls,secPlane;
+const NU=240,NV=192;
+function init3D(){
+  if(!window.THREE||!THREE.OrbitControls){$('loading').textContent='The 3D library could not load. Check your connection and reload.';return;}
+  const stage=$('stage');
+  renderer=new THREE.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.outputEncoding=THREE.sRGBEncoding;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.localClippingEnabled=true;
+  stage.prepend(renderer.domElement);$('loading').remove();
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(35,1,0.1,200);
+  controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,3,0);controls.maxPolarAngle=Math.PI*0.52;controls.autoRotateSpeed=1.2;
+  setView('persp');
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8a8378,0.75));
+  const sun=new THREE.DirectionalLight(0xffffff,0.95);sun.position.set(9,16,11);sun.castShadow=true;
+  sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-9,right:9,top:12,bottom:-6,near:1,far:50});sun.shadow.bias=-0.0025;sun.shadow.normalBias=0.04;
+  scene.add(sun);
+  const back=new THREE.DirectionalLight(0xfff3dd,0.3);back.position.set(-10,6,-8);scene.add(back);
+  const gnd=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.MeshStandardMaterial({color:0xffffff,roughness:1}));
+  gnd.rotation.x=-Math.PI/2;gnd.position.y=-1.5;gnd.receiveShadow=true;gnd.name='gnd';scene.add(gnd);
+
+  secPlane=new THREE.Plane(new THREE.Vector3(-1,0,0),0);
+  U={uArch:{value:new Float32Array(ARCH_N)},uArchZ:{value:new THREE.Vector2()},uArchOn:{value:1},
+     uTube:{value:[0,1,2,3].map(()=>new THREE.Vector4())},uMode:{value:0},uBase:{value:27},uTop:{value:12},uLeg:{value:new THREE.Vector2(12,27)}};
+  const pars=`uniform float uArch[${ARCH_N}];uniform vec2 uArchZ;uniform float uArchOn;uniform vec4 uTube[4];varying vec3 vRp;
+  bool cutAt(vec3 p){
+    if(uArchOn>0.5&&p.y<0.0&&p.z>=uArchZ.x&&p.z<=uArchZ.y){float f=(p.z-uArchZ.x)/(uArchZ.y-uArchZ.x)*${ARCH_N-1}.0;int j=int(min(floor(f),${ARCH_N-2}.0));float u=f-float(j);if(abs(p.x)<mix(uArch[j],uArch[j+1],u))return true;}
+    for(int i=0;i<4;i++){vec4 T=uTube[i];if(T.w<0.5)continue;vec2 d=vec2(sin(T.z),-cos(T.z));float t=dot(p.xy,d);if(t<0.0||t>5000.0)continue;float s=dot(p.xy,vec2(cos(T.z),sin(T.z)));float dz=p.z-T.x;if(s*s+dz*dz<T.y*T.y)return true;}
+    return false;}
+  `;
+  const patch=(sh,full,cut=true)=>{
+    Object.assign(sh.uniforms,U);
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 rp;varying vec3 vRp;'+(full?'attribute float tilt;varying float vTilt;':''))
+      .replace('#include <begin_vertex>','#include <begin_vertex>\nvRp=rp;'+(full?'vTilt=tilt;':''));
+    sh.fragmentShader=sh.fragmentShader.replace('#include <clipping_planes_pars_fragment>','#include <clipping_planes_pars_fragment>\n'+pars+(full?'varying float vTilt;uniform float uMode;uniform float uBase;uniform float uTop;uniform vec2 uLeg;':''))
+      .replace('#include <clipping_planes_fragment>',(cut?'if(cutAt(vRp))discard;\n':'')+'#include <clipping_planes_fragment>');
+    if(full) sh.fragmentShader=sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );',`
+      vec3 col;
+      if(uMode<0.5){float th=mix(uBase,uTop,clamp((vRp.z+1500.0)/9650.0,0.0,1.0));float s=uLeg.y>uLeg.x?clamp((th-uLeg.x)/(uLeg.y-uLeg.x),0.0,1.0):0.5;
+        col=s<0.33?mix(vec3(1.0,0.992,0.95),vec3(1.0,0.9,0.5),s/0.33):s<0.66?mix(vec3(1.0,0.9,0.5),vec3(1.0,0.78,0.0),(s-0.33)/0.33):mix(vec3(1.0,0.78,0.0),vec3(0.91,0.64,0.0),(s-0.66)/0.34);}
+      else if(uMode<1.5){col=vTilt<20.0?vec3(0.0,1.0,0.32):vTilt<30.0?vec3(1.0,0.92,0.0):vec3(1.0,0.16,0.1);}
+      else{col=vec3(0.74,0.72,0.68);float q=vRp.z/20.0;float w=fwidth(q);col*=1.0-0.09*(0.5+0.5*cos(6.2832*q))*clamp(1.0-w*2.0,0.0,1.0);}
+      col=pow(col,vec3(2.2));if(!gl_FrontFacing)col*=0.8;
+      vec4 diffuseColor=vec4(col,opacity);`);
+  };
+  const mat=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:0.82,metalness:0,clippingPlanes:[]});
+  mat.onBeforeCompile=sh=>patch(sh,true);
+  const dmat=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,side:THREE.DoubleSide,clippingPlanes:[]});
+  dmat.onBeforeCompile=sh=>patch(sh,false);
+  geo=new THREE.BufferGeometry();
+  const nv=(NU+1)*(NV+1);
+  geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(nv*3),3));
+  geo.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(nv*3),3));
+  geo.setAttribute('rp',new THREE.BufferAttribute(new Float32Array(nv*3),3));
+  geo.setAttribute('tilt',new THREE.BufferAttribute(new Float32Array(nv),1));
+  const idx=[];
+  for(let i=0;i<NU;i++)for(let j=0;j<NV;j++){const a=i*(NV+1)+j,b=a+NV+1,c=a+1,d=b+1;idx.push(a,c,b,c,d,b);}
+  geo.setIndex(idx);
+  mesh=new THREE.Mesh(geo,mat);mesh.customDepthMaterial=dmat;mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=false;scene.add(mesh);
+  geoIn=new THREE.BufferGeometry();['position','normal','rp','tilt'].forEach(a=>geoIn.setAttribute(a,geo.attributes[a].clone()));
+  const idx2=[];for(let i=0;i<idx.length;i+=3)idx2.push(idx[i],idx[i+2],idx[i+1]);geoIn.setIndex(idx2);
+  inner=new THREE.Mesh(geoIn,mat);inner.customDepthMaterial=dmat;inner.castShadow=true;inner.receiveShadow=true;inner.frustumCulled=false;scene.add(inner);
+  matSolid=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:0.82,metalness:0,clippingPlanes:[]});matSolid.onBeforeCompile=sh=>patch(sh,true,false);
+  rims=new THREE.Mesh(new THREE.BufferGeometry(),mat);rims.customDepthMaterial=dmat;rims.castShadow=true;rims.frustumCulled=false;scene.add(rims);
+  walls=new THREE.Mesh(new THREE.BufferGeometry(),matSolid);walls.castShadow=true;walls.frustumCulled=false;scene.add(walls);
+
+  crvLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0x15171a}));scene.add(crvLine);
+  const sg=new THREE.SphereGeometry(0.09,16,12),sm=new THREE.MeshBasicMaterial({color:0xf2b600});
+  for(let i=0;i<11;i++){const s=new THREE.Mesh(sg,sm);scene.add(s);crvPts.push(s);}
+
+  const cm=new THREE.MeshStandardMaterial({color:0xcfcac2,roughness:0.9});
+  slab=new THREE.Mesh(new THREE.CylinderGeometry(1,1,0.15,96),cm);slab.castShadow=slab.receiveShadow=true;scene.add(slab);
+  fig=new THREE.Group();const fm=new THREE.MeshStandardMaterial({color:0x2b3a4a,roughness:0.7});
+  const part=(g,x,y,z)=>{const m=new THREE.Mesh(g,fm);m.position.set(x,y,z);m.castShadow=true;fig.add(m);};
+  part(new THREE.CapsuleGeometry(0.075,0.72,4,10),-0.1,0.44,0);part(new THREE.CapsuleGeometry(0.075,0.72,4,10),0.1,0.44,0);
+  part(new THREE.CapsuleGeometry(0.19,0.36,4,12),0,1.12,0);part(new THREE.SphereGeometry(0.12,16,12),0,1.53,0);
+  part(new THREE.CapsuleGeometry(0.055,0.55,4,8),-0.27,1.08,0);part(new THREE.CapsuleGeometry(0.055,0.55,4,8),0.27,1.08,0);
+  fig.position.set(-1.03,0.075,-0.087);scene.add(fig);
+
+  new ResizeObserver(resize).observe(stage);resize();
+  ready=true;update();
+  renderer.setAnimationLoop(()=>{controls.autoRotate=st.rot;controls.update();renderer.render(scene,camera);});
+}
+function resize(){if(!renderer)return;const s=$('stage'),w=s.clientWidth,h=s.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+function setView(v){
+  const T={persp:[11,6.5,15.5],front:[0,3,21],side:[21,3,0],back:[0,3,-21],top:[0.01,24,0.01]}[v];
+  camera.position.set(...T);controls.target.set(0,3,0);controls.update();
+}
+document.querySelectorAll('.views button').forEach(b=>b.addEventListener('click',()=>{if(ready)setView(b.dataset.v);}));
+
+function build3D(){
+  const P=geo.attributes.position.array,N=geo.attributes.normal.array,R=geo.attributes.rp.array,Tl=geo.attributes.tilt.array;
+  const cs=[],sn=[];for(let j=0;j<=NV;j++){const t=2*Math.PI*j/NV;cs.push(Math.cos(t));sn.push(Math.sin(t));}
+  for(let i=0;i<=NU;i++){
+    const p=prof.at(prof.L*i/NU),l=Math.hypot(p[2],p[3])||1,nr=p[3]/l,nz=-p[2]/l,lean=Math.asin(Math.min(1,Math.abs(nz)))*180/Math.PI;
+    for(let j=0;j<=NV;j++){const k=i*(NV+1)+j,x=p[0]*cs[j],y=p[0]*sn[j];
+      P[k*3]=x/1000;P[k*3+1]=p[1]/1000;P[k*3+2]=-y/1000;
+      N[k*3]=nr*cs[j];N[k*3+1]=nz;N[k*3+2]=-nr*sn[j];
+      R[k*3]=x;R[k*3+1]=y;R[k*3+2]=p[1];Tl[k]=lean;}
+  }
+  ['position','normal','rp','tilt'].forEach(a=>geo.attributes[a].needsUpdate=true);
+  // ---- solid wall: inner surface at the same heights, offset so the normal thickness is t ----
+  const sc=st.exag,ZS=[],RO=[],RI=[];
+  const Pi=geoIn.attributes.position.array,Ri=geoIn.attributes.rp.array,Ni=geoIn.attributes.normal.array,Ti=geoIn.attributes.tilt.array;
+  for(let i=0;i<=NU;i++){
+    const p=prof.at(prof.L*i/NU),l=Math.hypot(p[2],p[3])||1,nr=p[3]/l,t=thick(p[1])*10*sc,ri=Math.max(p[0]-t/Math.max(nr,0.25),1);
+    ZS.push(p[1]);RO.push(p[0]);RI.push(ri);
+    for(let j=0;j<=NV;j++){const k=i*(NV+1)+j,x=ri*cs[j],y=ri*sn[j];
+      Pi[k*3]=x/1000;Pi[k*3+1]=p[1]/1000;Pi[k*3+2]=-y/1000;Ri[k*3]=x;Ri[k*3+1]=y;Ri[k*3+2]=p[1];
+      Ni[k*3]=-N[k*3];Ni[k*3+1]=-N[k*3+1];Ni[k*3+2]=-N[k*3+2];Ti[k]=Tl[k];}
+  }
+  ['position','normal','rp','tilt'].forEach(a=>geoIn.attributes[a].needsUpdate=true);
+  const rAt=z=>{if(z<ZS[0]||z>ZS[NU])return null;let a=0,b=NU;while(b-a>1){const m=(a+b)>>1;if(ZS[m]<=z)a=m;else b=m;}
+    const f=(z-ZS[a])/((ZS[b]-ZS[a])||1);return [RO[a]+f*(RO[b]-RO[a]),RI[a]+f*(RI[b]-RI[a])];};
+  const mk=(pos)=>{const g=new THREE.BufferGeometry(),n=pos.length/3,P3=new Float32Array(pos.length),T1=new Float32Array(n);
+    for(let k=0;k<n;k++){P3[k*3]=pos[k*3]/1000;P3[k*3+1]=pos[k*3+2]/1000;P3[k*3+2]=-pos[k*3+1]/1000;}
+    g.setAttribute('position',new THREE.BufferAttribute(P3,3));g.setAttribute('rp',new THREE.BufferAttribute(new Float32Array(pos),3));
+    g.setAttribute('tilt',new THREE.BufferAttribute(T1,1));g.computeVertexNormals();return g;};
+  const quad=(A,a,b,c,d)=>A.push(...a,...b,...c,...b,...d,...c);
+  // rims (base + top rings) and section caps: cut by the arch and windows like the shell
+  const rp=[];
+  [0,NU].forEach(i=>{for(let j=0;j<NV;j++){const o0=[RO[i]*cs[j],RO[i]*sn[j],ZS[i]],o1=[RO[i]*cs[j+1],RO[i]*sn[j+1],ZS[i]],i0=[RI[i]*cs[j],RI[i]*sn[j],ZS[i]],i1=[RI[i]*cs[j+1],RI[i]*sn[j+1],ZS[i]];quad(rp,o0,i0,o1,i1);}});
+  if(st.sec)[1,-1].forEach(sg=>{for(let i=0;i<NU;i++){quad(rp,[-2,-sg*RO[i],ZS[i]],[-2,-sg*RI[i],ZS[i]],[-2,-sg*RO[i+1],ZS[i+1]],[-2,-sg*RI[i+1],ZS[i+1]]);}});
+  rims.geometry.dispose();rims.geometry=mk(rp);
+  // walls along the arch and window edges (the cut faces)
+  const wp=[];
+  if(st.archOn){const ap=arch.poly;[1,-1].forEach(sg=>{for(let k=0;k<ap.length-1;k++){
+    const e=[ap[k],ap[k+1]].map(q=>{const x=Math.abs(q[0]),R2=rAt(q[1]);if(!R2)return null;
+      return [[sg*x,-Math.sqrt(Math.max(R2[0]*R2[0]-x*x,0)),q[1]],[sg*x,-Math.sqrt(Math.max(R2[1]*R2[1]-x*x,0)),q[1]]];});
+    if(e[0]&&e[1])quad(wp,e[0][0],e[0][1],e[1][0],e[1][1]);}});}
+  S.tubes.forEach(T=>{if(!T.on)return;const a=T.a*Math.PI/180,d=[Math.sin(a),-Math.cos(a)],pp=[Math.cos(a),Math.sin(a)],M=72,ring=[];
+    for(let k=0;k<=M;k++){const f=2*Math.PI*k/M,s=T.r*Math.cos(f),z=T.z+T.r*Math.sin(f),R2=rAt(z);
+      if(!R2||Math.abs(s)>=R2[0]){ring.push(null);continue;}
+      const to=Math.sqrt(R2[0]*R2[0]-s*s),ti=Math.sqrt(Math.max(R2[1]*R2[1]-s*s,0));
+      ring.push([[to*d[0]+s*pp[0],to*d[1]+s*pp[1],z],[ti*d[0]+s*pp[0],ti*d[1]+s*pp[1],z]]);}
+    for(let k=0;k<M;k++)if(ring[k]&&ring[k+1])quad(wp,ring[k][0],ring[k][1],ring[k+1][0],ring[k+1][1]);});
+  walls.geometry.dispose();walls.geometry=mk(wp);
+  inner.visible=rims.visible=walls.visible=st.solid;
+  U.uArch.value.set(arch.tab);U.uArchZ.value.set(arch.z0,arch.z1);U.uArchOn.value=st.archOn?1:0;
+  S.tubes.forEach((t,i)=>U.uTube.value[i].set(t.z,t.r,t.a*Math.PI/180,t.on?1:0));
+  U.uMode.value=st.mode;U.uBase.value=st.base;U.uTop.value=st.top;U.uLeg.value.set(Math.min(st.base,st.top),Math.max(st.base,st.top));
+  const cp=st.sec?[secPlane]:[];mesh.material.clippingPlanes=cp;mesh.customDepthMaterial.clippingPlanes=cp;matSolid.clippingPlanes=cp;
+  const pts=[];for(let k=0;k<=200;k++){const p=prof.at(prof.L*k/200);pts.push(new THREE.Vector3(p[0]/1000+0.02,p[1]/1000,0));}
+  crvLine.geometry.setFromPoints(pts);crvLine.visible=st.crv;
+  crvPts.forEach((s,i)=>{s.position.set(st.profR[i]/1000+0.02,GH.profZ[i]/1000,0);s.visible=st.crv;});
+  let r0=st.profR[0];for(let k=0;k<=400;k++){const p=prof.at(prof.L*k/400);if(p[1]>=0){r0=p[0];break;}}
+  const rs=Math.max(0.2,r0/1000-0.3);slab.scale.set(rs,1,rs);slab.position.y=0;slab.visible=fig.visible=st.fig;
+  const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+  const bg=new THREE.Color(dark?0x131517:0xe7e5e0);scene.background=bg;scene.fog=new THREE.Fog(bg,22,48);scene.getObjectByName('gnd').material.color.set(dark?0x1b1e21:0xf3f1ec);
+  crvLine.material.color.set(dark?0xecebe7:0x15171a);
+}
+
+// ---------- update loop ----------
+let pending=false;
+function update(){
+  if(pending)return;pending=true;
+  requestAnimationFrame(()=>{pending=false;derive();drawElev();stats();legend();if(ready)build3D();});
+}
+
+// ---------- events ----------
+document.querySelector('aside').addEventListener('input',e=>{
+  const t=e.target,id=t.id,v=+t.value;
+  if(/^r\d+$/.test(id))st.profR[+id.slice(1)]=v;
+  else if(/^w\d+$/.test(id))st.archW[+id.slice(1)]=v;
+  else if(id==='apex')st.apex=v;else if(id==='base')st.base=v;else if(id==='top')st.top=v;
+  else if(id==='solidOn')st.solid=t.checked;else if(id==='exag')st.exag=v;else if(id==='archOn')st.archOn=t.checked;else if(/^win\d$/.test(id))st.win[+id.slice(3)]=t.checked;
+  else if(id==='secOn')st.sec=t.checked;else if(id==='crvOn')st.crv=t.checked;else if(id==='figOn')st.fig=t.checked;else if(id==='rotOn')st.rot=t.checked;
+  else return;
+  const o=$(id+'o');if(o)o.textContent=id==='exag'?fmt(v,1)+'×':fmt(v,(id==='base'||id==='top')?1:0);
+  save();update();
+});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{st.mode=+b.dataset.m;syncInputs();save();update();}));
+$('reset').addEventListener('click',()=>{const keep={mode:st.mode,sec:st.sec,crv:st.crv,fig:st.fig,rot:st.rot,solid:st.solid,exag:st.exag};st=Object.assign(fresh(),keep);syncInputs();save();update();$('copied').textContent='Back to the Grasshopper values.';});
+$('copy').addEventListener('click',async()=>{
+  const txt=`Profile radii r1–r11 (mm): ${st.profR.join(', ')}\nArch w1–w7 (mm): ${st.archW.join(', ')}\nArch apex (mm): ${st.apex}\nThickness: base ${st.base} cm, top ${st.top} cm\nArch cut: ${st.archOn?'on':'off'} · Windows on: ${st.win.map((w,i)=>w?i+1:null).filter(Boolean).join(', ')||'none'}`;
+  try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied. Paste the numbers into the Grasshopper sliders.';}
+  catch(e){$('copied').innerHTML='Copying is blocked here, so select the text below:';const ta=document.createElement('textarea');ta.rows=5;ta.value=txt;$('copied').appendChild(ta);ta.select();}
+});
+new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',update);
+
+syncInputs();update();
+if(document.readyState==='complete')init3D();else window.addEventListener('load',init3D);
+}
+</script>
+</body>
+</html>
