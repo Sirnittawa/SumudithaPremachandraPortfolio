@@ -3,174 +3,151 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adaraya cabana shell</title>
-<meta name="claude:search" content="An interactive 3D web model of a teardrop-shaped concrete shell cabana, rebuilt from a Grasshopper definition in Three.js. Dragging points on an elevation sketch reshapes the shell and the entrance arch, and the model updates live with printability and wall-thickness colour maps. It looks like an architecture portfolio page on warm paper, with a large serif title, ruler-style section headers and a 3D viewport beside a control panel.">
+<title>3DCP Cabana Shell</title>
+<meta name="claude:search" content="An interactive 3D model of a teardrop-shaped 3D-concrete-printed cabana shell, styled like an architecture portfolio page with condensed uppercase headings and a rust accent. The shell fills the first screen; key figures sit in a side column and dragging points on an elevation sketch reshapes it, with printability and thickness colour maps. An edit mode lets the owner change text, colours, fonts, layout and visible elements, then export the page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&display=swap">
+<script type="application/json" id="cfg">{"accent":"#B5452B","ink":"#1A1A1A","paper":"#FBFBF8","stone":"#F0EEE9","head":"Oswald","body":"Inter","side":390,"panel":400,"show":{"meta":true,"stats":true,"note":true,"legend":true,"views":true,"hint":true,"foot":true,"openings":true,"thickness":true,"copy":true},"stats":{"height":true,"diameter":true,"surface":true,"concrete":true,"mass":true,"printable":true},"mode":1,"fig":true,"crv":true,"rot":false,"sec":false,"solid":true,"shape":null}</script>
 <style>
-:root{color-scheme:light;--bg:#f3f0e8;--paper:#ebe7dc;--ink:#17173b;--mute:#5d5c70;--rule:#bdb8aa;--rust:#b23a1d;--indigo:#2e2a72;--gold:#f2b600;--goldink:#8a6400;--serif:"Newsreader",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace;--sans:"Archivo",system-ui,sans-serif}
+:root{color-scheme:light;--accent:#B5452B;--ink:#1A1A1A;--paper:#FBFBF8;--stone:#F0EEE9;--soft:#4F4F4F;--line:#CFCDC7;--head:"Oswald";--body:"Inter";--side:390px;--panel:400px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
-h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.05}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--body),Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head),"Arial Narrow",Arial,sans-serif;font-weight:600;margin:0;text-transform:uppercase}
 button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
-.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,44px)}
-.rh{display:flex;justify-content:space-between;gap:16px;font:400 13px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);padding:34px 0 28px;border-bottom:1px solid var(--rule);background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 11px) left bottom/100% 5px no-repeat,repeating-linear-gradient(90deg,#8d8878 0 1px,transparent 1px 110px) left bottom/100% 11px no-repeat;margin-bottom:28px}
-.lbl{font:400 13px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.eyebrow{font:500 14px/1.3 var(--head),Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<div class="rh"><span>Adaraya · 3DCP study</span><span>01</span></div>
-
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;padding-bottom:12px}
-.eye{color:var(--rust);margin:0 0 14px}
-.hero h1{font-size:clamp(54px,8.4vw,112px);font-weight:300;letter-spacing:-.01em;line-height:1}
-.hero h1 em{font-style:italic;font-weight:400}
-.tag{display:flex;align-items:center;gap:14px;color:var(--indigo);margin:34px 0 22px;max-width:480px;font-size:12.5px}
-.tag::before,.tag::after{content:"";flex:1;height:11px;background:linear-gradient(var(--indigo),var(--indigo)) center/100% 1px no-repeat}
-.tag::before{background:linear-gradient(var(--indigo),var(--indigo)) center/100% 1px no-repeat,linear-gradient(var(--indigo),var(--indigo)) left center/1px 11px no-repeat}
-.tag::after{background:linear-gradient(var(--indigo),var(--indigo)) center/100% 1px no-repeat,linear-gradient(var(--indigo),var(--indigo)) right center/1px 11px no-repeat}
-.lead{font-size:clamp(17px,1.5vw,20px);max-width:58ch;margin:0 0 18px}
-.meta{font:400 14px/1.7 var(--mono);letter-spacing:.04em;color:var(--mute);margin:0 0 26px}
-.btns{display:flex;flex-wrap:wrap;gap:14px}
-.btn{font:500 14px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;height:50px;padding:0 24px;border:1px solid var(--indigo);color:var(--indigo);background:transparent;display:inline-flex;align-items:center;gap:12px;text-decoration:none;cursor:pointer}
-.btn.fill{background:var(--indigo);color:var(--bg)}
-.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.figs{border-top:1px solid var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.stats div{padding:16px 0 14px;border-bottom:1px solid var(--rule);font:400 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.stats div:nth-child(odd){padding-right:16px}
-.stats b{display:block;font:300 clamp(30px,3.2vw,44px)/1.05 var(--serif);letter-spacing:0;text-transform:none;color:var(--ink);margin-bottom:4px}
-.stats .k b{color:var(--rust)}
-.figs p{font-size:14px;color:var(--mute);margin:14px 0 0}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.slide{height:100vh;min-height:660px;display:grid;grid-template-columns:var(--side) minmax(0,1fr) var(--panel);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"side stage panel" "foot foot foot"}
+.side{grid-area:side;padding:34px 36px 24px;display:flex;flex-direction:column;gap:18px;overflow-y:auto;border-right:1px solid var(--line)}
+.bar{width:72px;height:8px;background:var(--accent)}
+.side h1{font-size:clamp(40px,3.7vw,62px);line-height:1.02;letter-spacing:.02em}
+.lead{font-size:17px;line-height:1.5;color:var(--soft);margin:0}
+.meta{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 16px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);font-size:15px;margin:0}
+.meta dt{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);padding-top:2px}
+.meta dd{margin:0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.stat{border-top:2px solid var(--ink);padding-top:8px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.stat b{display:block;font:600 28px/1.1 var(--head),Arial,sans-serif;letter-spacing:.02em;text-transform:none;color:var(--ink);margin-bottom:2px}
+.stat.k b{color:var(--accent)}
+.note{font-size:13px;color:var(--soft);margin:0}
+.foot{grid-area:foot;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 36px;border-top:1px solid var(--line);font:500 13px/1.3 var(--head),Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+@media(max-width:1180px){.slide{height:auto;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"stage" "side" "panel" "foot"}.side{border-right:0;border-bottom:1px solid var(--line);overflow:visible}}
 </style>
-<section class="hero">
-  <div>
-    <p class="lbl eye">Portfolio · Adaraya, Ahangama</p>
-    <h1>Adaraya Cabana<br><em>Shell</em></h1>
-    <div class="tag lbl">Parametric teardrop · Karamba3D</div>
-    <p class="lead">A teardrop concrete shell rebuilt from its Grasshopper definition. Drag the profile to reshape it and watch where the wall stays printable, how thick it gets and how much concrete it takes.</p>
-    <p class="meta">Grasshopper · Karamba3D · Three.js<br>Rhino 9 · 3D concrete printing</p>
-    <div class="btns"><a class="btn fill" href="#model">Shape the shell ↓</a><button class="btn" id="reset">Reset to Grasshopper →</button></div>
-  </div>
-  <div class="figs">
-    <div class="stats" id="stats"></div>
-    <p>Karamba at the Grasshopper defaults: max displacement 0.075 cm, peak utilisation 0.79, mass 74.9 t. Mass here uses 2,340 kg/m³, which matches that 74.9 t at the default settings.</p>
-  </div>
-</section>
-
-<div class="rh" id="model"><span>Live model</span><span>02</span></div>
+<div class="slide" id="slide">
+  <section class="side" aria-label="Project">
+    <div>
+      <p class="eyebrow" data-edit="eyebrow">Portfolio · Interactive model</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="bar"></div>
+      <h1 data-edit="title">3DCP Cabana Shell</h1>
+      <p class="lead" data-edit="lead">A teardrop concrete shell rebuilt from its Grasshopper definition. Drag the profile to reshape it.</p>
+    </div>
+    <dl class="meta" data-k="meta">
+      <dt data-edit="mk1">Base</dt><dd data-edit="mv1">Adaraya villa cabana, Ahangama</dd>
+      <dt data-edit="mk2">Tools</dt><dd data-edit="mv2">Rhino, Grasshopper, Karamba3D</dd>
+      <dt data-edit="mk3">Method</dt><dd data-edit="mv3">3D concrete printing study</dd>
+    </dl>
+    <div class="stats" id="stats" data-k="stats"></div>
+    <p class="note" data-k="note" data-edit="note">Karamba at the Grasshopper defaults: max displacement 0.075 cm, peak utilisation 0.79, mass 74.9 t (2,340 kg/m³).</p>
+  </section>
 
 <style>
-main{display:grid;grid-template-columns:minmax(0,1fr) 410px;height:min(88vh,920px);min-height:600px;border:1px solid var(--rule);background:var(--bg)}
-.stage{position:relative;background:var(--paper);overflow:hidden}
+.stage{grid-area:stage;position:relative;background:var(--stone);overflow:hidden;min-height:420px}
 .stage canvas{display:block;width:100%;height:100%;touch-action:none}
-#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font:14px var(--mono)}
-.legend{position:absolute;left:16px;top:16px;background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--rule);padding:12px 14px;font-size:14px;max-width:260px}
-.legend h3{font:400 12px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
-.ramp{height:10px;background:linear-gradient(90deg,#fffdf2,#ffe680,#ffc700,#e8a400);border:1px solid var(--rule)}
-.ramp+div{display:flex;justify-content:space-between;color:var(--mute);margin-top:3px;font:13px var(--mono)}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font:500 14px var(--head),sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.legend{position:absolute;left:18px;top:18px;background:color-mix(in srgb,var(--paper) 92%,transparent);border-top:2px solid var(--ink);padding:10px 14px 12px;font-size:14px;max-width:250px}
+.legend h3{font-size:13px;font-weight:500;letter-spacing:.16em;margin-bottom:8px}
+.ramp{height:10px;background:linear-gradient(90deg,#fffdf2,#ffe680,#ffc700,#e8a400)}
+.ramp+div{display:flex;justify-content:space-between;color:var(--soft);margin-top:3px;font-size:13px}
 .sw{display:flex;align-items:center;gap:8px;margin:3px 0}.sw i{width:12px;height:12px;flex:none}
-.views{position:absolute;left:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:6px}
-.views button{background:var(--bg);border:1px solid var(--rule);padding:0 14px;height:38px;cursor:pointer;font:400 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase}
-.views button:hover{border-color:var(--indigo);color:var(--indigo)}
-.hint{position:absolute;right:16px;bottom:16px;color:var(--mute);font:12px var(--mono);letter-spacing:.06em;text-align:right}
-aside{border-left:1px solid var(--rule);overflow-y:auto}
-@media(max-width:600px){.legend{font-size:12px;padding:8px 10px;left:10px;top:10px;max-width:190px}.legend h3{font-size:10.5px}.views{left:10px;bottom:10px}.views button{height:34px;padding:0 10px}}
-@media(max-width:960px){main{grid-template-columns:minmax(0,1fr);height:auto}.stage{height:64vh;min-height:400px}aside{border-left:0;border-top:1px solid var(--rule);overflow:visible}.hint{display:none}}
+.views{position:absolute;left:18px;bottom:18px;display:flex;flex-wrap:wrap;gap:6px}
+.views button,.btn{background:var(--paper);border:1px solid var(--ink);padding:0 14px;height:38px;cursor:pointer;font:500 13px/1 var(--head),Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.views button:hover,.btn:hover{background:var(--ink);color:var(--paper)}
+.hint{position:absolute;right:18px;bottom:18px;color:var(--soft);font-size:12.5px;text-align:right}
+@media(max-width:1180px){.stage{height:72vh}.hint{display:none}}
+@media(max-width:600px){.legend{font-size:12px;padding:8px 10px;left:10px;top:10px;max-width:190px}.views{left:10px;bottom:10px}.views button{height:34px;padding:0 10px}}
 </style>
-<main>
   <div class="stage" id="stage">
-    <div id="loading">Loading 3D viewer…</div>
-    <div class="legend" id="legend"></div>
-    <div class="views">
+    <div id="loading">Loading model…</div>
+    <div class="legend" id="legend" data-k="legend"></div>
+    <div class="views" data-k="views">
       <button data-v="persp">3D</button><button data-v="front">Front</button><button data-v="side">Side</button><button data-v="back">Back</button><button data-v="top">Top</button>
     </div>
-    <div class="hint">Drag to orbit · scroll to zoom · right-drag to pan</div>
+    <div class="hint" data-k="hint">Drag to orbit · scroll to zoom · right-drag to pan</div>
   </div>
 
-  <style>
-  aside section{padding:20px 22px;border-bottom:1px solid var(--rule)}
-  aside h2{font-size:26px;margin-bottom:6px}
-  aside .sub{color:var(--mute);font-size:14.5px;margin:0 0 14px}
-  .elev{background:var(--paper);border:1px solid var(--rule);padding:6px;color:var(--ink)}
-  .elev svg{display:block;width:100%;height:auto;touch-action:none}
-  .row{display:grid;grid-template-columns:100px minmax(0,1fr) 56px;align-items:center;gap:10px;margin:2px 0}
-  .row label{font:400 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-  .row label b{color:var(--ink);font-weight:500}
-  .row output{font:13px var(--mono);text-align:right}
-  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;cursor:pointer}
-  input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--rule)}
-  input[type=range]::-moz-range-track{height:2px;background:var(--rule)}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-7px;border-radius:50%;background:var(--indigo);border:2px solid var(--bg)}
-  input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--indigo);border:2px solid var(--bg)}
-  .tog{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;cursor:pointer}
-  .tog input{width:18px;height:18px;accent-color:var(--indigo)}
-  .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--indigo);margin-bottom:10px}
-  .seg button{border:0;background:transparent;height:42px;cursor:pointer;font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--indigo)}
-  .seg button+button{border-left:1px solid var(--indigo)}
-  .seg button[aria-pressed=true]{background:var(--indigo);color:var(--bg)}
-  #copy{height:44px;font-size:12.5px}
-  #copied{font-size:13px;color:var(--mute);margin-top:8px;min-height:1em}
-  textarea{width:100%;font:13px/1.4 var(--mono);background:var(--paper);color:var(--ink);border:1px solid var(--rule);padding:8px;margin-top:8px}
-  </style>
-  <aside>
+<style>
+.panel{grid-area:panel;border-left:1px solid var(--line);overflow-y:auto}
+.panel section{padding:20px 24px;border-bottom:1px solid var(--line)}
+.panel h2{font-size:20px;font-weight:500;letter-spacing:.08em;margin-bottom:6px}
+.sub{color:var(--soft);font-size:14px;margin:0 0 12px}
+.elev{background:var(--stone);padding:6px;color:var(--ink)}
+.elev svg{display:block;width:100%;height:auto;touch-action:none}
+.row{display:grid;grid-template-columns:100px minmax(0,1fr) 56px;align-items:center;gap:10px;margin:2px 0}
+.row label{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.row label b{color:var(--ink);font-weight:600}
+.row output{font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line)}
+input[type=range]::-moz-range-track{height:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-7px;border-radius:50%;background:var(--accent);border:2px solid var(--paper)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--paper)}
+.tog{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:var(--accent)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink);margin-bottom:10px}
+.seg button{border:0;background:transparent;height:42px;cursor:pointer;font:500 13px var(--head),Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.seg button+button{border-left:1px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts .btn{height:42px}
+#copied{font-size:13px;color:var(--soft);margin-top:8px;min-height:1em}
+textarea{width:100%;font:13px/1.4 ui-monospace,monospace;background:var(--stone);color:var(--ink);border:1px solid var(--line);padding:8px;margin-top:8px}
+@media(max-width:1180px){.panel{border-left:0;overflow:visible}}
+</style>
+  <aside class="panel" aria-label="Controls">
     <section>
-      <h2>Teardrop profile</h2>
-      <p class="sub">Drag the gold points to change the 11 profile radii, and the white points to reshape the entrance arch.</p>
+      <h2 data-edit="h_profile">Teardrop profile</h2>
+      <p class="sub" data-edit="s_profile">Drag the rust points to change the profile, the white points to reshape the arch.</p>
       <div class="elev"><svg id="elev" viewBox="0 0 400 420" aria-label="Front elevation with draggable profile and arch points"></svg></div>
     </section>
     <section>
-      <h2>Display</h2>
+      <h2 data-edit="h_display">Display</h2>
       <div class="seg" role="group" aria-label="Colour mode">
         <button data-m="1" aria-pressed="true">Printability</button><button data-m="0" aria-pressed="false">Thickness</button><button data-m="2" aria-pressed="false">Concrete</button>
       </div>
-      <label class="tog"><input type="checkbox" id="secOn"> Section cut (half shell)</label>
-      <label class="tog"><input type="checkbox" id="crvOn" checked> Profile curve and control points</label>
-      <label class="tog"><input type="checkbox" id="figOn" checked> Floor slab and scale figure</label>
+      <label class="tog"><input type="checkbox" id="secOn"> Section cut</label>
+      <label class="tog"><input type="checkbox" id="crvOn" checked> Profile curve</label>
+      <label class="tog"><input type="checkbox" id="figOn" checked> Floor slab and figure</label>
       <label class="tog"><input type="checkbox" id="rotOn"> Auto-rotate</label>
     </section>
-    <section>
-      <h2>Openings</h2>
-      <p class="sub">The entrance arch at the front and the window tubes at the back and sides.</p>
+    <section data-k="openings">
+      <h2 data-edit="h_open">Openings</h2>
       <label class="tog"><input type="checkbox" id="archOn" checked> Entrance arch</label>
       <div id="winToggles"></div>
     </section>
-    <section>
-      <h2>Wall thickness</h2>
-      <p class="sub">Karamba's variable shell thickness, from the base ring to the top ring. Turn on the section cut to see the wall in profile.</p>
+    <section data-k="thickness">
+      <h2 data-edit="h_thick">Wall thickness</h2>
       <div id="thRows"></div>
     </section>
-    <section>
-      <button class="btn" id="copy">Copy values for Grasshopper</button>
+    <section data-k="copy">
+      <div class="acts"><button class="btn" id="reset">Reset shape</button><button class="btn" id="copy">Copy values</button></div>
       <div id="copied"></div>
     </section>
   </aside>
-</main>
-
-<div class="rh"><span>How it is built</span><span>03</span></div>
-
-<style>
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,44px);margin-bottom:28px}
-.steps div{border-top:1px solid var(--ink);padding:16px 0 26px}
-.steps .lbl{color:var(--rust);font-size:12px}
-.steps h3{font-size:30px;margin:8px 0 8px}
-.steps p{margin:0;color:var(--mute);font-size:15.5px}
-@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
-footer{border-top:1px solid var(--rule);padding:22px 0 40px;font:400 12.5px/1.6 var(--mono);letter-spacing:.08em;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-</style>
-<section class="steps"><div><span class="lbl">Step 01</span><h3>Profile</h3><p>Eleven points sit at fixed heights from −1.5 m to 8.15 m, and each sets a radius. A degree-3 curve is interpolated through them.</p></div><div><span class="lbl">Step 02</span><h3>Revolve</h3><p>The curve is revolved a full 360° around the vertical axis to make the teardrop surface.</p></div><div><span class="lbl">Step 03</span><h3>Entrance arch</h3><p>Seven widths and an apex height form a mirrored arch curve, extruded through the front of the shell to cut the doorway.</p></div><div><span class="lbl">Step 04</span><h3>Windows</h3><p>Four circular tubes, each turned to its own angle, cut the openings at the back and sides.</p></div><div><span class="lbl">Step 05</span><h3>Thickness</h3><p>Karamba3D gives the shell a variable thickness, 27 cm at the base thinning to 12 cm at the top, and analyses it under its own weight.</p></div><div><span class="lbl">Step 06</span><h3>Printability</h3><p>Every face is coloured by its lean from vertical: under 20° prints freely, 20–30° needs care, over 30° risks an overhang.</p></div></section>
-<footer><span>Sumuditha Premachandra · Computational design</span><span>Source: galapagos optimization.gh</span></footer>
+  <footer class="foot" data-k="foot"><span data-edit="foot_l">3DCP Cabana Shell · Interactive model</span><span data-edit="foot_r">Sumuditha Premachandra</span></footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
+const SNAP='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 // ---- geometry core (mirrors the Grasshopper definition) ----
 const GH = {
   profZ: [-1500,-500,500,1500,2500,3500,4500,5500,6500,7500,8150],
@@ -248,12 +225,12 @@ function isCut(x,y,z,S){ // Rhino coords, mm
 
 
 // ---------- state ----------
-const KEY='adaraya-shell-v2';
-const fresh=()=>({profR:GH.profR.slice(),archW:GH.archW.slice(),apex:GH.apex,base:GH.base,top:GH.top,archOn:true,win:[true,true,true,true],mode:1,sec:false,crv:true,fig:true,rot:false,solid:true,exag:1});
-let st=fresh();
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.profR&&s.profR.length===11)st=Object.assign(st,s);}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
 const $=id=>document.getElementById(id);
+const CFG=JSON.parse(document.getElementById('cfg').textContent);
+const SH=()=>CFG.shape&&CFG.shape.profR&&CFG.shape.profR.length===11?CFG.shape:null;
+const fresh=()=>{const s=SH()||{};return {profR:(s.profR||GH.profR).slice(),archW:(s.archW||GH.archW).slice(),apex:s.apex||GH.apex,base:s.base||GH.base,top:s.top||GH.top,archOn:true,win:[true,true,true,true],mode:CFG.mode,sec:CFG.sec,crv:CFG.crv,fig:CFG.fig,rot:CFG.rot,solid:CFG.solid,exag:1};};
+let st=fresh();
+const save=()=>{};
 const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
 
 // ---------- controls ----------
@@ -294,15 +271,15 @@ function drawElev(){
   const ar=arch.poly, archD=path(ar,1)+path(ar.slice().reverse(),-1).replace('M','L');
   let h=`<line x1="0" x2="400" y1="${sz(-1500)}" y2="${sz(-1500)}" stroke="currentColor" opacity=".35"/>`;
   h+=`<line x1="${sx(0)}" x2="${sx(0)}" y1="6" y2="414" stroke="currentColor" opacity=".2" stroke-dasharray="4 4"/>`;
-  h+=`<path d="${wall(1)}" fill="#e8a400" opacity=".9"/><path d="${wall(-1)}" fill="#e8a400" opacity=".9"/>`;
+  h+=`<path d="${wall(1)}" style="fill:var(--ink)"/><path d="${wall(-1)}" style="fill:var(--ink)"/>`;
   if(st.archOn) h+=`<path d="${archD}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3"/>`;
   h+=`<text x="6" y="${sz(-1500)-5}" font-size="11" font-family="JetBrains Mono,monospace" fill="currentColor" opacity=".7">FLOOR ±0.00</text>`;
-  st.profR.forEach((r,i)=>{h+=`<circle class="pt" data-k="r" data-i="${i}" cx="${sx(r)}" cy="${sz(GH.profZ[i])}" r="7" fill="#f2b600" stroke="#17173b" stroke-width="1.5" style="cursor:ew-resize"/>`;});
+  st.profR.forEach((r,i)=>{h+=`<circle class="pt" data-k="r" data-i="${i}" cx="${sx(r)}" cy="${sz(GH.profZ[i])}" r="7" stroke-width="2" style="cursor:ew-resize;fill:var(--accent);stroke:var(--paper)"/>`;});
   if(st.archOn){
-    st.archW.forEach((w,i)=>{h+=`<circle class="pt" data-k="w" data-i="${i}" cx="${sx(w)}" cy="${sz(GH.archZ[i])}" r="6" fill="var(--bg)" stroke="currentColor" stroke-width="1.5" style="cursor:ew-resize"/>`;});
-    h+=`<circle class="pt" data-k="a" cx="${sx(0)}" cy="${sz(st.apex)}" r="6" fill="var(--bg)" stroke="currentColor" stroke-width="1.5" style="cursor:ns-resize"/>`;
+    st.archW.forEach((w,i)=>{h+=`<circle class="pt" data-k="w" data-i="${i}" cx="${sx(w)}" cy="${sz(GH.archZ[i])}" r="6" stroke="currentColor" stroke-width="1.5" style="cursor:ew-resize;fill:var(--paper)"/>`;});
+    h+=`<circle class="pt" data-k="a" cx="${sx(0)}" cy="${sz(st.apex)}" r="6" stroke="currentColor" stroke-width="1.5" style="cursor:ns-resize;fill:var(--paper)"/>`;
   }
-  h+=`<text x="394" y="16" font-size="10.5" font-family="JetBrains Mono,monospace" text-anchor="end" fill="currentColor" opacity=".7">GOLD = PROFILE · WHITE = ARCH</text>`;
+  h+=`<text x="394" y="16" font-size="10.5" font-family="JetBrains Mono,monospace" text-anchor="end" fill="currentColor" opacity=".7">RUST = PROFILE · WHITE = ARCH</text>`;
   svg.innerHTML=h;
 }
 let drag=null;
@@ -326,9 +303,9 @@ function stats(){
     for(let j=0;j<NV;j++){const th=2*Math.PI*(j+.5)/NV;if(isCut(p[0]*Math.cos(th),p[0]*Math.sin(th),p[1],S))continue;
       const dA=ds*p[0]*2*Math.PI/NV;area+=dA;vol+=dA*thick(p[1])*10;cls[c]+=dA;}}
   const z0=Math.min(...GH.profZ),z1=Math.max(...GH.profZ);H=z1-z0;
-  const it=[['Height',fmt(H/1000,2)+' m'],['Max diameter',fmt(2*Rmax/1000,2)+' m'],['Surface',fmt(area/1e6,1)+' m²'],
-    ['Concrete',fmt(vol/1e9,1)+' m³'],['Mass',fmt(vol/1e9*2.34,1)+' t'],['Printable, under 20°',fmt(cls[0]/area*100,0)+'%']];
-  $('stats').innerHTML=it.map((x,i)=>`<div class="${i===5?'k':''}"><b>${x[1]}</b>${x[0]}</div>`).join('');
+  const it=[['height','Height',fmt(H/1000,2)+' m'],['diameter','Max diameter',fmt(2*Rmax/1000,2)+' m'],['surface','Surface',fmt(area/1e6,1)+' m²'],
+    ['concrete','Concrete',fmt(vol/1e9,1)+' m³'],['mass','Mass',fmt(vol/1e9*2.34,1)+' t'],['printable','Printable, under 20°',fmt(cls[0]/area*100,0)+'%']];
+  $('stats').innerHTML=it.filter(x=>CFG.stats[x[0]]!==false).map(x=>`<div class="stat${x[0]==='printable'?' k':''}"><b>${x[2]}</b>${x[1]}</div>`).join('');
 }
 
 // ---------- legend ----------
@@ -410,7 +387,7 @@ function init3D(){
   walls=new THREE.Mesh(new THREE.BufferGeometry(),matSolid);walls.castShadow=true;walls.frustumCulled=false;scene.add(walls);
 
   crvLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0x15171a}));scene.add(crvLine);
-  const sg=new THREE.SphereGeometry(0.09,16,12),sm=new THREE.MeshBasicMaterial({color:0xe0a800});
+  const sg=new THREE.SphereGeometry(0.09,16,12),sm=new THREE.MeshBasicMaterial({color:0xb5452b});
   for(let i=0;i<11;i++){const s=new THREE.Mesh(sg,sm);scene.add(s);crvPts.push(s);}
 
   const cm=new THREE.MeshStandardMaterial({color:0xcfcac2,roughness:0.9});
@@ -491,8 +468,8 @@ function build3D(){
   let r0=st.profR[0];for(let k=0;k<=400;k++){const p=prof.at(prof.L*k/400);if(p[1]>=0){r0=p[0];break;}}
   const rs=Math.max(0.2,(RI[0]-40)/1000);slab.scale.set(rs,1,rs);slab.position.y=-1.5+0.075;fig.position.y=-1.5+0.15;slab.visible=fig.visible=st.fig;
   const dark=false;
-  const bg=new THREE.Color(0xebe7dc);scene.background=bg;scene.fog=new THREE.Fog(bg,22,48);scene.getObjectByName('gnd').material.color.set(0xdcd7ca);
-  crvLine.material.color.set(0x17173b);
+  const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#000';const bg=new THREE.Color(cv('--stone'));scene.background=bg;scene.fog=new THREE.Fog(bg,22,48);scene.getObjectByName('gnd').material.color.copy(bg).multiplyScalar(0.93);
+  crvLine.material.color.set(cv('--ink'));crvPts[0].material.color.set(cv('--accent'));
 }
 
 // ---------- update loop ----------
@@ -515,12 +492,112 @@ document.querySelector('aside').addEventListener('input',e=>{
   save();update();
 });
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{st.mode=+b.dataset.m;syncInputs();save();update();}));
-$('reset').addEventListener('click',()=>{const keep={mode:st.mode,sec:st.sec,crv:st.crv,fig:st.fig,rot:st.rot,solid:st.solid,exag:st.exag};st=Object.assign(fresh(),keep);syncInputs();save();update();$('copied').textContent='Back to the Grasshopper values.';document.getElementById('model').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+$('reset').addEventListener('click',()=>{const keep={mode:st.mode,sec:st.sec,crv:st.crv,fig:st.fig,rot:st.rot,solid:st.solid,exag:st.exag};st=Object.assign(fresh(),keep);syncInputs();save();update();$('copied').textContent='Shape reset.';});
 $('copy').addEventListener('click',async()=>{
   const txt=`Profile radii r1–r11 (mm): ${st.profR.join(', ')}\nArch w1–w7 (mm): ${st.archW.join(', ')}\nArch apex (mm): ${st.apex}\nThickness: base ${st.base} cm, top ${st.top} cm\nArch cut: ${st.archOn?'on':'off'} · Windows on: ${st.win.map((w,i)=>w?i+1:null).filter(Boolean).join(', ')||'none'}`;
   try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied. Paste the numbers into the Grasshopper sliders.';}
   catch(e){$('copied').innerHTML='Copying is blocked here, so select the text below:';const ta=document.createElement('textarea');ta.rows=5;ta.value=txt;$('copied').appendChild(ta);ta.select();}
 });
+
+
+// ---------- page settings + edit mode ----------
+const FONTS={head:{'Oswald':'400;500;600','Barlow Condensed':'400;500;600','Archivo Narrow':'400;500;600','Bebas Neue':'400','Anton':'400','Inter Tight':'400;500;600','Newsreader':'400;500;600'},
+  body:{'Inter':'400;500;600','Archivo':'400;500;600','IBM Plex Sans':'400;500;600','Work Sans':'400;500;600','Source Sans 3':'400;500;600'}};
+const fam=(n,w)=>'family='+n.replace(/ /g,'+')+':wght@'+w;
+const fontHref=()=>'https://fonts.googleapis.com/css2?'+[...new Set([fam(CFG.head,FONTS.head[CFG.head]||'400;600'),fam(CFG.body,FONTS.body[CFG.body]||'400;600')])].join('&')+'&display=swap';
+const rootVars=()=>`--accent:${CFG.accent};--ink:${CFG.ink};--paper:${CFG.paper};--stone:${CFG.stone};--head:"${CFG.head}";--body:"${CFG.body}";--side:${CFG.side}px;--panel:${CFG.panel}px`;
+function applyCfg(){
+  document.documentElement.setAttribute('style',rootVars());
+  if($('gf').getAttribute('href')!==fontHref())$('gf').setAttribute('href',fontHref());
+  document.querySelectorAll('[data-k]').forEach(el=>{if(el.closest('svg'))return;el.hidden=CFG.show[el.dataset.k]===false;});
+}
+applyCfg();
+
+const EDIT_DEFAULT=false;
+const ED_KEY='cabana-shell-editor-v1';
+let editing=false;
+const SHOW=[['meta','Project details'],['stats','Figures'],['note','Karamba note'],['legend','Colour legend'],['views','View buttons'],['hint','Mouse hint'],['openings','Openings panel'],['thickness','Thickness panel'],['copy','Reset and copy buttons'],['foot','Footer bar']];
+const STATS=[['height','Height'],['diameter','Max diameter'],['surface','Surface'],['concrete','Concrete'],['mass','Mass'],['printable','Printable share']];
+function edSave(){try{const t={};document.querySelectorAll('[data-edit]').forEach(e=>t[e.dataset.edit]=e.innerHTML);localStorage.setItem(ED_KEY,JSON.stringify({cfg:CFG,text:t}));}catch(e){}}
+function edLoad(){try{const s=JSON.parse(localStorage.getItem(ED_KEY)||'null');if(!s)return;Object.assign(CFG,s.cfg||{});
+  for(const k in (s.text||{})){const el=document.querySelector(`[data-edit="${k}"]`);if(el)el.innerHTML=s.text[k];}}catch(e){}}
+function exportHTML(){
+  CFG.shape=CFG.keepShape?{profR:st.profR.slice(),archW:st.archW.slice(),apex:st.apex,base:st.base,top:st.top}:null;
+  const d=new DOMParser().parseFromString(SNAP,'text/html');
+  d.getElementById('cfg').textContent=JSON.stringify(CFG);
+  d.getElementById('gf').setAttribute('href',fontHref());
+  d.documentElement.setAttribute('style',rootVars());
+  d.querySelectorAll('[data-k]').forEach(el=>{if(el.closest('svg'))return;if(CFG.show[el.dataset.k]===false)el.setAttribute('hidden','');else el.removeAttribute('hidden');});
+  document.querySelectorAll('[data-edit]').forEach(el=>{const t=d.querySelector(`[data-edit="${el.dataset.edit}"]`);if(t)t.innerHTML=el.innerHTML;});
+  d.querySelector('title').textContent=document.querySelector('[data-edit="title"]').textContent.trim()||'3DCP Cabana Shell';
+  return ('<!DOCTYPE html>\n'+d.documentElement.outerHTML).replace('const EDIT_DEFAULT=true','const EDIT_DEFAULT=false');
+}
+function buildEditor(){
+  const css=document.createElement('style');
+  css.textContent=`#ed{position:fixed;top:0;right:0;bottom:0;width:340px;z-index:60;background:#fff;color:#1a1a1a;border-left:1px solid #cfcdc7;overflow-y:auto;font:14px/1.45 Inter,Arial,sans-serif;box-shadow:-8px 0 24px rgba(0,0,0,.06)}
+  #ed header{position:sticky;top:0;background:#1a1a1a;color:#fbfbf8;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:1}
+  #ed header b{font:600 16px Oswald,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+  #ed header button{background:transparent;color:#fbfbf8;border:1px solid #fbfbf8;height:34px;padding:0 12px;cursor:pointer;font:500 12px Oswald,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+  #ed fieldset{border:0;border-bottom:1px solid #e4e2dc;margin:0;padding:14px 18px}
+  #ed legend{font:600 13px Oswald,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:0;margin-bottom:8px;color:#b5452b}
+  #ed label{display:flex;align-items:center;gap:10px;min-height:34px;cursor:pointer}
+  #ed .two{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+  #ed input[type=color]{width:40px;height:30px;border:1px solid #cfcdc7;padding:0;background:none}
+  #ed select{flex:1;height:36px;font:inherit;border:1px solid #cfcdc7;background:#fff;padding:0 8px}
+  #ed input[type=range]{flex:1}
+  #ed .act{display:flex;flex-wrap:wrap;gap:8px}
+  #ed .act button{height:40px;padding:0 14px;cursor:pointer;border:1px solid #1a1a1a;background:#fff;font:500 12.5px Oswald,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+  #ed .act button.main{background:#b5452b;border-color:#b5452b;color:#fff}
+  #ed p{margin:0 0 6px;color:#4f4f4f}
+  #edMsg{font-size:13px;color:#4f4f4f;margin-top:8px}
+  body.editing .slide{margin-right:340px}
+  body.editing .hint{display:none}
+  body.editing [data-edit]{outline:1px dashed var(--accent);outline-offset:3px;cursor:text}
+  body.editing [data-edit]:focus{outline-style:solid}
+  #edBack{position:fixed;right:16px;top:16px;z-index:60;height:40px;padding:0 16px;background:#1a1a1a;color:#fbfbf8;border:0;cursor:pointer;font:500 12.5px Oswald,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+  @media(max-width:900px){#ed{width:100%;top:auto;height:55vh}body.editing .slide{margin-right:0;padding-bottom:55vh}}`;
+  document.head.appendChild(css);
+  const opt=(o,v)=>Object.keys(o).map(n=>`<option${n===v?' selected':''}>${n}</option>`).join('');
+  const chk=(id,on,l)=>`<label><input type="checkbox" id="${id}"${on?' checked':''}> ${l}</label>`;
+  const ed=document.createElement('div');ed.id='ed';ed.setAttribute('role','dialog');ed.setAttribute('aria-label','Page editor');
+  ed.innerHTML=`<header><b>Edit page</b><button id="edPrev">Preview</button></header>
+  <fieldset><legend>Text</legend><p>Click any text with a dashed outline on the page and type over it.</p></fieldset>
+  <fieldset><legend>Colours</legend><div class="two">
+    <label><input type="color" id="c_accent" value="${CFG.accent}"> Accent</label><label><input type="color" id="c_ink" value="${CFG.ink}"> Ink</label>
+    <label><input type="color" id="c_paper" value="${CFG.paper}"> Paper</label><label><input type="color" id="c_stone" value="${CFG.stone}"> Model ground</label></div></fieldset>
+  <fieldset><legend>Fonts</legend><label>Headings <select id="f_head">${opt(FONTS.head,CFG.head)}</select></label><label>Body <select id="f_body">${opt(FONTS.body,CFG.body)}</select></label></fieldset>
+  <fieldset><legend>Layout</legend><label>Left column <input type="range" id="l_side" min="300" max="540" step="10" value="${CFG.side}"></label><label>Right panel <input type="range" id="l_panel" min="320" max="500" step="10" value="${CFG.panel}"></label></fieldset>
+  <fieldset><legend>Show</legend>${SHOW.map(([k,l])=>chk('sh_'+k,CFG.show[k]!==false,l)).join('')}</fieldset>
+  <fieldset><legend>Figures</legend><div class="two">${STATS.map(([k,l])=>chk('st_'+k,CFG.stats[k]!==false,l)).join('')}</div></fieldset>
+  <fieldset><legend>Model on opening</legend><label>Colour mode <select id="m_mode"><option value="1"${CFG.mode==1?' selected':''}>Printability</option><option value="0"${CFG.mode==0?' selected':''}>Thickness</option><option value="2"${CFG.mode==2?' selected':''}>Concrete</option></select></label>
+    ${chk('m_fig',CFG.fig,'Floor slab and figure')}${chk('m_crv',CFG.crv,'Profile curve')}${chk('m_sec',CFG.sec,'Section cut')}${chk('m_rot',CFG.rot,'Auto-rotate')}${chk('m_solid',CFG.solid,'Solid wall')}
+    ${chk('m_shape',!!CFG.keepShape,'Open with the shape as it is now')}</fieldset>
+  <fieldset><legend>Finish</legend><p>Download the page, rename nothing, and upload it to GitHub as index.html.</p>
+    <div class="act"><button class="main" id="edDl">Download index.html</button><button id="edCopy">Copy HTML</button><button id="edReset">Undo all edits</button></div><div id="edMsg"></div></fieldset>`;
+  document.body.appendChild(ed);
+  const back=document.createElement('button');back.id='edBack';back.textContent='Back to editing';back.hidden=true;document.body.appendChild(back);
+  const set=()=>{applyCfg();edSave();update();};
+  ['accent','ink','paper','stone'].forEach(k=>$('c_'+k).addEventListener('input',e=>{CFG[k]=e.target.value;set();}));
+  $('f_head').addEventListener('change',e=>{CFG.head=e.target.value;set();});$('f_body').addEventListener('change',e=>{CFG.body=e.target.value;set();});
+  $('l_side').addEventListener('input',e=>{CFG.side=+e.target.value;set();});$('l_panel').addEventListener('input',e=>{CFG.panel=+e.target.value;set();});
+  SHOW.forEach(([k])=>$('sh_'+k).addEventListener('change',e=>{CFG.show[k]=e.target.checked;set();}));
+  STATS.forEach(([k])=>$('st_'+k).addEventListener('change',e=>{CFG.stats[k]=e.target.checked;set();}));
+  $('m_mode').addEventListener('change',e=>{CFG.mode=st.mode=+e.target.value;syncInputs();set();});
+  [['fig','fig'],['crv','crv'],['sec','sec'],['rot','rot'],['solid','solid']].forEach(([k,s])=>$('m_'+k).addEventListener('change',e=>{CFG[k]=st[s]=e.target.checked;syncInputs();set();}));
+  $('m_shape').addEventListener('change',e=>{CFG.keepShape=e.target.checked;edSave();});
+  document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('[data-edit]'))edSave();});
+  const msg=t=>$('edMsg').textContent=t;
+  $('edDl').addEventListener('click',async()=>{const dlc=window.claude&&claude.use?await claude.use('downloads').catch(()=>null):null;if(dlc){try{await dlc.save({filename:'index.html',data:exportHTML()});msg('Saved index.html.');}catch(err){msg('The download was cancelled or refused. Use Copy HTML instead.');}return;}try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exportHTML()],{type:'text/html'}));a.download='index.html';document.body.appendChild(a);a.click();a.remove();msg('Downloaded index.html. If nothing appeared, use Copy HTML instead.');}catch(err){msg('Downloads are blocked here. Use Copy HTML instead.');}});
+  $('edCopy').addEventListener('click',async()=>{const h=exportHTML();try{await navigator.clipboard.writeText(h);msg('Copied. Paste it into index.html on GitHub.');}catch(err){msg('Copying is blocked here, so select the text below:');const ta=document.createElement('textarea');ta.rows=6;ta.value=h;$('edMsg').appendChild(ta);ta.select();}});
+  $('edReset').addEventListener('click',()=>{try{localStorage.removeItem(ED_KEY);}catch(e){}location.reload();});
+  $('edPrev').addEventListener('click',()=>toggleEdit(false));back.addEventListener('click',()=>toggleEdit(true));
+}
+function toggleEdit(on){
+  editing=on;document.body.classList.toggle('editing',on);
+  document.querySelectorAll('[data-edit]').forEach(e=>{if(on)e.setAttribute('contenteditable','true');else e.removeAttribute('contenteditable');});
+  $('ed').hidden=!on;$('edBack').hidden=on;setTimeout(()=>window.dispatchEvent(new Event('resize')),50);
+}
+if(EDIT_DEFAULT||location.hash==='#edit'){edLoad();applyCfg();buildEditor();toggleEdit(true);st=Object.assign(st,{mode:CFG.mode,fig:CFG.fig,crv:CFG.crv,sec:CFG.sec,rot:CFG.rot,solid:CFG.solid});}
 
 syncInputs();update();
 if(document.readyState==='complete')init3D();else window.addEventListener('load',init3D);
