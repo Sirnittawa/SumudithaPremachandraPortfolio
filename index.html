@@ -1,283 +1,530 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sumuditha Premachandra — Architectural Portfolio</title>
-<meta name="description" content="Architectural portfolio of Sumuditha Premachandra, applying to the ETH Zurich Architecture and Technology Doctoral Fellowship 2027.">
+<title>Adaraya cabana shell</title>
+<meta name="claude:search" content="An interactive 3D web model of a teardrop-shaped concrete shell cabana, rebuilt from a Grasshopper definition in Three.js. Dragging points on an elevation sketch reshapes the shell and the entrance arch, and the model updates live with printability and wall-thickness colour maps. It looks like an architecture portfolio page on warm paper, with a large serif title, ruler-style section headers and a 3D viewport beside a control panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f0e8;--paper:#ebe7dc;--ink:#17173b;--mute:#5d5c70;--rule:#bdb8aa;--rust:#b23a1d;--indigo:#2e2a72;--gold:#f2b600;--goldink:#8a6400;--serif:"Newsreader",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace;--sans:"Archivo",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.05}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,44px)}
+.rh{display:flex;justify-content:space-between;gap:16px;font:400 13px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);padding:34px 0 28px;border-bottom:1px solid var(--rule);background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 11px) left bottom/100% 5px no-repeat,repeating-linear-gradient(90deg,#8d8878 0 1px,transparent 1px 110px) left bottom/100% 11px no-repeat;margin-bottom:28px}
+.lbl{font:400 13px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<header class="pf-nav"><div class="pf-grid">
-  <a class="brand" href="#top">Sumuditha Premachandra</a>
-  <nav aria-label="Main"><ul class="pf-label">
-    <li><a href="#profile">Profile</a></li>
-    <li><a href="#work">Work</a></li>
-    <li><a href="#research">Research</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul></nav>
-</div></header>
+<div class="wrap">
+<div class="rh"><span>Adaraya · 3DCP study</span><span>01</span></div>
 
-<nav class="pf-progress" aria-label="Section progress">
-  <a href="#top" data-s="top" aria-label="Cover"><span>Cover</span></a>
-  <a href="#profile" data-s="profile" aria-label="Profile"><span>Profile</span></a>
-  <a href="#work" data-s="work" aria-label="Work index"><span>Work</span></a>
-  <a href="#adaraya" data-s="adaraya" aria-label="01 Adaraya"><span>01</span></a>
-  <a href="#project-2" data-s="project-2" aria-label="02"><span>02</span></a>
-  <a href="#project-3" data-s="project-3" aria-label="03"><span>03</span></a>
-  <a href="#research" data-s="research" aria-label="Research"><span>Research</span></a>
-  <a href="#about" data-s="about" aria-label="About"><span>About</span></a>
-  <a href="#contact" data-s="contact" aria-label="Contact"><span>Contact</span></a>
-</nav>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;padding-bottom:12px}
+.eye{color:var(--rust);margin:0 0 14px}
+.hero h1{font-size:clamp(54px,8.4vw,112px);font-weight:300;letter-spacing:-.01em;line-height:1}
+.hero h1 em{font-style:italic;font-weight:400}
+.tag{display:flex;align-items:center;gap:14px;color:var(--indigo);margin:34px 0 22px;max-width:480px;font-size:12.5px}
+.tag::before,.tag::after{content:"";flex:1;height:11px;background:linear-gradient(var(--indigo),var(--indigo)) center/100% 1px no-repeat}
+.tag::before{background:linear-gradient(var(--indigo),var(--indigo)) center/100% 1px no-repeat,linear-gradient(var(--indigo),var(--indigo)) left center/1px 11px no-repeat}
+.tag::after{background:linear-gradient(var(--indigo),var(--indigo)) center/100% 1px no-repeat,linear-gradient(var(--indigo),var(--indigo)) right center/1px 11px no-repeat}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:58ch;margin:0 0 18px}
+.meta{font:400 14px/1.7 var(--mono);letter-spacing:.04em;color:var(--mute);margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{font:500 14px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;height:50px;padding:0 24px;border:1px solid var(--indigo);color:var(--indigo);background:transparent;display:inline-flex;align-items:center;gap:12px;text-decoration:none;cursor:pointer}
+.btn.fill{background:var(--indigo);color:var(--bg)}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.figs{border-top:1px solid var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats div{padding:16px 0 14px;border-bottom:1px solid var(--rule);font:400 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.stats div:nth-child(odd){padding-right:16px}
+.stats b{display:block;font:300 clamp(30px,3.2vw,44px)/1.05 var(--serif);letter-spacing:0;text-transform:none;color:var(--ink);margin-bottom:4px}
+.stats .k b{color:var(--rust)}
+.figs p{font-size:14px;color:var(--mute);margin:14px 0 0}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero">
+  <div>
+    <p class="lbl eye">Portfolio · Adaraya, Ahangama</p>
+    <h1>Adaraya Cabana<br><em>Shell</em></h1>
+    <div class="tag lbl">Parametric teardrop · Karamba3D</div>
+    <p class="lead">A teardrop concrete shell rebuilt from its Grasshopper definition. Drag the profile to reshape it and watch where the wall stays printable, how thick it gets and how much concrete it takes.</p>
+    <p class="meta">Grasshopper · Karamba3D · Three.js<br>Rhino 9 · 3D concrete printing</p>
+    <div class="btns"><a class="btn fill" href="#model">Shape the shell ↓</a><button class="btn" id="reset">Reset to Grasshopper →</button></div>
+  </div>
+  <div class="figs">
+    <div class="stats" id="stats"></div>
+    <p>Karamba at the Grasshopper defaults: max displacement 0.075 cm, peak utilisation 0.79, mass 74.9 t. Mass here uses 2,340 kg/m³, which matches that 74.9 t at the default settings.</p>
+  </div>
+</section>
 
+<div class="rh" id="model"><span>Live model</span><span>02</span></div>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 410px;height:min(88vh,920px);min-height:600px;border:1px solid var(--rule);background:var(--bg)}
+.stage{position:relative;background:var(--paper);overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font:14px var(--mono)}
+.legend{position:absolute;left:16px;top:16px;background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--rule);padding:12px 14px;font-size:14px;max-width:260px}
+.legend h3{font:400 12px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+.ramp{height:10px;background:linear-gradient(90deg,#fffdf2,#ffe680,#ffc700,#e8a400);border:1px solid var(--rule)}
+.ramp+div{display:flex;justify-content:space-between;color:var(--mute);margin-top:3px;font:13px var(--mono)}
+.sw{display:flex;align-items:center;gap:8px;margin:3px 0}.sw i{width:12px;height:12px;flex:none}
+.views{position:absolute;left:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:6px}
+.views button{background:var(--bg);border:1px solid var(--rule);padding:0 14px;height:38px;cursor:pointer;font:400 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.views button:hover{border-color:var(--indigo);color:var(--indigo)}
+.hint{position:absolute;right:16px;bottom:16px;color:var(--mute);font:12px var(--mono);letter-spacing:.06em;text-align:right}
+aside{border-left:1px solid var(--rule);overflow-y:auto}
+@media(max-width:600px){.legend{font-size:12px;padding:8px 10px;left:10px;top:10px;max-width:190px}.legend h3{font-size:10.5px}.views{left:10px;bottom:10px}.views button{height:34px;padding:0 10px}}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr);height:auto}.stage{height:64vh;min-height:400px}aside{border-left:0;border-top:1px solid var(--rule);overflow:visible}.hint{display:none}}
+</style>
 <main>
-<!-- COVER -->
-<section id="top" class="pf-cover" data-section="top"><div class="pf-grid">
-  <div class="pf-cover__text">
-    <p class="pf-label pf-accent">Application portfolio · ETH Zurich A&amp;T Doctoral Fellowship 2027</p>
-    <h1 class="pf-cover__name">Sumuditha Premachandra</h1>
-    <p class="pf-cover__title">Architectural Portfolio</p>
-    <div class="pf-cover__rule">
-      <p>[One line: your research direction, in your own words.]</p>
-      <p class="pf-label pf-muted">Selected group: Architecture and Structures (Block Research Group)</p>
+  <div class="stage" id="stage">
+    <div id="loading">Loading 3D viewer…</div>
+    <div class="legend" id="legend"></div>
+    <div class="views">
+      <button data-v="persp">3D</button><button data-v="front">Front</button><button data-v="side">Side</button><button data-v="back">Back</button><button data-v="top">Top</button>
     </div>
-    <div class="pf-cover__key">
-      <p class="pf-label pf-muted">Provenance key</p>
-      <span class="pf-label pf-tag pf-tag--original">Original</span>
-      <span class="pf-label pf-tag pf-tag--reconstruction">Reconstruction</span>
-      <span class="pf-label pf-tag pf-tag--proposal">Proposal</span>
-      <span class="pf-label pf-tag pf-tag--published">Published ✓</span>
-      <span class="pf-label pf-tag pf-tag--planned">Planned</span>
-    </div>
+    <div class="hint">Drag to orbit · scroll to zoom · right-drag to pan</div>
   </div>
-  <div class="pf-cover__motif" role="img" aria-label="Form and force diagram: a compression arch in red above a tension chain in blue, with a reciprocal force polygon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 84" width="100%" height="100%" ><line x1="4.00" y1="40.00" x2="76.00" y2="40.00" stroke="#8B9198" stroke-width="0.18" stroke-dasharray="1.2 0.8"/><polyline points="10.00,40.00 17.50,27.75 25.00,19.00 32.50,13.75 40.00,12.00 47.50,13.75 55.00,19.00 62.50,27.75 70.00,40.00" fill="none" stroke="#C2412D" stroke-width="0.7"/><polyline points="10.00,40.00 17.50,52.25 25.00,61.00 32.50,66.25 40.00,68.00 47.50,66.25 55.00,61.00 62.50,52.25 70.00,40.00" fill="none" stroke="#2C5F8A" stroke-width="0.7"/><line x1="17.50" y1="19.75" x2="17.50" y2="26.95" stroke="#4A5057" stroke-width="0.15"/><polygon points="16.80,25.75 18.20,25.75 17.50,27.15" fill="#4A5057"/><line x1="17.50" y1="53.05" x2="17.50" y2="60.25" stroke="#4A5057" stroke-width="0.15"/><polygon points="16.80,58.85 18.20,58.85 17.50,60.25" fill="#4A5057"/><line x1="25.00" y1="11.00" x2="25.00" y2="18.20" stroke="#4A5057" stroke-width="0.15"/><polygon points="24.30,17.00 25.70,17.00 25.00,18.40" fill="#4A5057"/><line x1="25.00" y1="61.80" x2="25.00" y2="69.00" stroke="#4A5057" stroke-width="0.15"/><polygon points="24.30,67.60 25.70,67.60 25.00,69.00" fill="#4A5057"/><line x1="32.50" y1="5.75" x2="32.50" y2="12.95" stroke="#4A5057" stroke-width="0.15"/><polygon points="31.80,11.75 33.20,11.75 32.50,13.15" fill="#4A5057"/><line x1="32.50" y1="67.05" x2="32.50" y2="74.25" stroke="#4A5057" stroke-width="0.15"/><polygon points="31.80,72.85 33.20,72.85 32.50,74.25" fill="#4A5057"/><line x1="40.00" y1="4.00" x2="40.00" y2="11.20" stroke="#4A5057" stroke-width="0.15"/><polygon points="39.30,10.00 40.70,10.00 40.00,11.40" fill="#4A5057"/><line x1="40.00" y1="68.80" x2="40.00" y2="76.00" stroke="#4A5057" stroke-width="0.15"/><polygon points="39.30,74.60 40.70,74.60 40.00,76.00" fill="#4A5057"/><line x1="47.50" y1="5.75" x2="47.50" y2="12.95" stroke="#4A5057" stroke-width="0.15"/><polygon points="46.80,11.75 48.20,11.75 47.50,13.15" fill="#4A5057"/><line x1="47.50" y1="67.05" x2="47.50" y2="74.25" stroke="#4A5057" stroke-width="0.15"/><polygon points="46.80,72.85 48.20,72.85 47.50,74.25" fill="#4A5057"/><line x1="55.00" y1="11.00" x2="55.00" y2="18.20" stroke="#4A5057" stroke-width="0.15"/><polygon points="54.30,17.00 55.70,17.00 55.00,18.40" fill="#4A5057"/><line x1="55.00" y1="61.80" x2="55.00" y2="69.00" stroke="#4A5057" stroke-width="0.15"/><polygon points="54.30,67.60 55.70,67.60 55.00,69.00" fill="#4A5057"/><line x1="62.50" y1="19.75" x2="62.50" y2="26.95" stroke="#4A5057" stroke-width="0.15"/><polygon points="61.80,25.75 63.20,25.75 62.50,27.15" fill="#4A5057"/><line x1="62.50" y1="53.05" x2="62.50" y2="60.25" stroke="#4A5057" stroke-width="0.15"/><polygon points="61.80,58.85 63.20,58.85 62.50,60.25" fill="#4A5057"/><circle cx="10.00" cy="40.00" r="0.8" fill="#fff" stroke="#15181B" stroke-width="0.2"/><circle cx="17.50" cy="27.75" r="0.8" fill="#fff" stroke="#15181B" stroke-width="0.2"/><circle cx="25.00" cy="19.00" r="0.8" fill="#fff" stroke="#15181B" stroke-width="0.2"/><circle cx="32.50" cy="13.75" r="0.8" fill="#fff" stroke="#15181B" stroke-width="0.2"/><circle cx="40.00" cy="12.00" r="0.8" fill="#fff" stroke="#15181B" stroke-width="0.2"/><circle cx="47.50" cy="13.75" r="0.8" fill="#fff" stroke="#15181B" stroke-width="0.2"/><circle cx="55.00" cy="19.00" r="0.8" fill="#fff" stroke="#15181B" stroke-width="0.2"/><circle cx="62.50" cy="27.75" r="0.8" fill="#fff" stroke="#15181B" stroke-width="0.2"/><circle cx="70.00" cy="40.00" r="0.8" fill="#fff" stroke="#15181B" stroke-width="0.2"/><circle cx="10.00" cy="40.00" r="0.8" fill="#fff" stroke="#15181B" stroke-width="0.2"/><circle cx="17.50" cy="52.25" r="0.8" fill="#fff" stroke="#15181B" stroke-width="0.2"/><circle cx="25.00" cy="61.00" r="0.8" fill="#fff" stroke="#15181B" stroke-width="0.2"/><circle cx="32.50" cy="66.25" r="0.8" fill="#fff" stroke="#15181B" stroke-width="0.2"/><circle cx="40.00" cy="68.00" r="0.8" fill="#fff" stroke="#15181B" stroke-width="0.2"/><circle cx="47.50" cy="66.25" r="0.8" fill="#fff" stroke="#15181B" stroke-width="0.2"/><circle cx="55.00" cy="61.00" r="0.8" fill="#fff" stroke="#15181B" stroke-width="0.2"/><circle cx="62.50" cy="52.25" r="0.8" fill="#fff" stroke="#15181B" stroke-width="0.2"/><circle cx="70.00" cy="40.00" r="0.8" fill="#fff" stroke="#15181B" stroke-width="0.2"/><line x1="98.00" y1="40.00" x2="84.00" y2="17.13" stroke="#8B9198" stroke-width="0.12"/><line x1="98.00" y1="40.00" x2="84.00" y2="23.67" stroke="#8B9198" stroke-width="0.12"/><line x1="98.00" y1="40.00" x2="84.00" y2="30.20" stroke="#8B9198" stroke-width="0.12"/><line x1="98.00" y1="40.00" x2="84.00" y2="36.73" stroke="#8B9198" stroke-width="0.12"/><line x1="98.00" y1="40.00" x2="84.00" y2="43.27" stroke="#8B9198" stroke-width="0.12"/><line x1="98.00" y1="40.00" x2="84.00" y2="49.80" stroke="#8B9198" stroke-width="0.12"/><line x1="98.00" y1="40.00" x2="84.00" y2="56.33" stroke="#8B9198" stroke-width="0.12"/><line x1="98.00" y1="40.00" x2="84.00" y2="62.87" stroke="#8B9198" stroke-width="0.12"/><line x1="84.00" y1="17.13" x2="84.00" y2="62.87" stroke="#15181B" stroke-width="0.5"/><circle cx="84" cy="17.13" r="0.6" fill="#15181B"/><circle cx="84" cy="23.67" r="0.6" fill="#15181B"/><circle cx="84" cy="30.20" r="0.6" fill="#15181B"/><circle cx="84" cy="36.73" r="0.6" fill="#15181B"/><circle cx="84" cy="43.27" r="0.6" fill="#15181B"/><circle cx="84" cy="49.80" r="0.6" fill="#15181B"/><circle cx="84" cy="56.33" r="0.6" fill="#15181B"/><circle cx="84" cy="62.87" r="0.6" fill="#15181B"/><circle cx="98" cy="40" r="0.9" fill="#fff" stroke="#15181B" stroke-width="0.25"/><text x="4.00" y="8.00" font-family="'IBM Plex Mono'" font-size="2.0" fill="#C2412D" text-anchor="start" font-weight="600" letter-spacing="0.1">FORM · COMPRESSION</text><text x="4.00" y="80.00" font-family="'IBM Plex Mono'" font-size="2.0" fill="#2C5F8A" text-anchor="start" font-weight="600" letter-spacing="0.1">FORM · TENSION</text><text x="84.00" y="8.00" font-family="'IBM Plex Mono'" font-size="2.0" fill="#15181B" text-anchor="start" font-weight="600" letter-spacing="0.1">FORCE</text><text x="84.00" y="12.00" font-family="'IBM Plex Mono'" font-size="1.7" fill="#4A5057" text-anchor="start" font-weight="400" letter-spacing="0.0">reciprocal</text></svg></div>
-  <a class="pf-cover__cue pf-label" href="#profile">See the work ↓</a>
-</div></section>
 
-
-<!-- PROFILE & CONTENTS -->
-<section id="profile" class="pf-project" data-section="profile">
-  <div class="pf-grid">
-    <div class="pf-divider"><span class="pf-divider__n">—</span><span class="pf-label">Profile &amp; contents</span></div>
-    <h2 class="pf-project__title">[One-sentence position: what you design and what you want to research.]</h2>
-    <div class="pf-main-col">
-      <p>[Two or three sentences in your own words: architectural training, your MPhil, and the question that connects your work, for example form, structure and computation.]</p>
-    </div>
-    <dl class="pf-side">
-      <dt class="pf-label">Focus</dt><dd>Parametric design · [CONFIRM: add focus areas]</dd>
-      <dt class="pf-label">Stack</dt><dd>SketchUp · Rhino · Grasshopper · [CONFIRM: add others]</dd>
-      <dt class="pf-label">Published</dt><dd>[CONFIRM: review paper citation, or remove]</dd>
-      <dt class="pf-label">Based</dt><dd>Sri Lanka</dd>
-    </dl>
-    <ol class="pf-contents pf-gap">
-      <li><a href="#work"><span class="pf-label">Index</span><b>Selected work</b><span class="pf-caption">Three projects, each with its provenance tag</span></a></li>
-      <li><a href="#research"><span class="pf-label">Research</span><b>Research direction</b><span class="pf-caption">What the doctoral work would take up</span></a></li>
-      <li><a href="#about"><span class="pf-label">About</span><b>About and contact</b><span class="pf-caption">Education, experience, how to reach me</span></a></li>
-    </ol>
-  </div>
-</section>
-
-<!-- WORK INDEX -->
-<section id="work" class="pf-project" data-section="work">
-  <div class="pf-grid">
-    <div class="pf-divider"><span class="pf-divider__n">—</span><span class="pf-label">Selected work · 3 projects</span></div>
-    <h2 class="pf-project__title">Work, by project</h2>
-    <p class="pf-project__lede">Each card opens its full section further down the page. Tags show what is original, reconstructed, proposed, published or planned.</p>
-    <a class="pf-card pf-card--index" href="#adaraya">
-      <figure class="pf-figure">
-        <div class="pf-figure__plate"><div class="pf-ph pf-annot">IMAGE 3:2</div></div>
-        <figcaption class="pf-figure__caption">
-          <span class="pf-label pf-muted">01 · Villa, cabanas, pavilion · Ahangama</span>
-          <h3>Adaraya</h3>
-          <span class="pf-label pf-tag pf-tag--original">Original</span>
-          <span class="pf-label pf-tag pf-tag--reconstruction">Reconstruction</span>
-          <p class="pf-caption">Parametric design of the villa roof and the cabanas. Under construction, 2026.</p>
-        </figcaption>
-      </figure>
-    </a>
-    <a class="pf-card pf-card--index" href="#project-2">
-      <figure class="pf-figure">
-        <div class="pf-figure__plate"><div class="pf-ph pf-annot">IMAGE 3:2</div></div>
-        <figcaption class="pf-figure__caption">
-          <span class="pf-label pf-muted">02 · [Type]</span>
-          <h3>[Project title]</h3>
-          <span class="pf-label pf-tag pf-tag--planned">[CONFIRM]</span>
-          <p class="pf-caption">[One line.]</p>
-        </figcaption>
-      </figure>
-    </a>
-    <a class="pf-card pf-card--index" href="#project-3">
-      <figure class="pf-figure">
-        <div class="pf-figure__plate"><div class="pf-ph pf-annot">IMAGE 3:2</div></div>
-        <figcaption class="pf-figure__caption">
-          <span class="pf-label pf-muted">03 · [Type]</span>
-          <h3>[Project title]</h3>
-          <span class="pf-label pf-tag pf-tag--planned">[CONFIRM]</span>
-          <p class="pf-caption">[One line.]</p>
-        </figcaption>
-      </figure>
-    </a>
-  </div>
-</section>
-
-<!-- 01 ADARAYA -->
-<section id="adaraya" class="pf-project" data-section="adaraya">
-  <div class="pf-grid">
-    <div class="pf-divider"><span class="pf-divider__n">01</span><span class="pf-label">Project · Ahangama, Sri Lanka</span></div>
-    <h2 class="pf-project__title">Adaraya, Ahangama</h2>
-    <p class="pf-project__lede">A villa in Ahangama with cabanas and a restaurant / yoga shala pavilion. I was the parametric designer: I designed the villa roof shape and the cabanas.</p>
-
-    <div class="pf-main-col">
-      <figure class="pf-figure">
-        <div class="pf-figure__plate pf-figure__plate--viewer"><div class="pf-ph pf-annot">HERO IMAGE 16:10 — SKETCHUP RENDER</div></div>
-        <figcaption class="pf-figure__caption pf-caption"><span class="pf-label pf-tag pf-tag--original">Original</span> Fig. 1.1 — [Caption: view, drawing type, source].</figcaption>
-      </figure>
-    </div>
-    <dl class="pf-side">
-      <dt class="pf-label">Status</dt><dd>Villa under construction (2026). Pavilion: design proposal, not built. [CONFIRM: cabana status]</dd>
-      <dt class="pf-label">Type</dt><dd>Villa, cabanas, and a restaurant / yoga shala pavilion</dd>
-      <dt class="pf-label">Location</dt><dd>Ahangama, Sri Lanka</dd>
-      <dt class="pf-label">Year</dt><dd>[CONFIRM: design year]; construction ongoing in 2026</dd>
-      <dt class="pf-label">Role</dt><dd>Parametric designer: villa roof shape and cabanas</dd>
-      <dt class="pf-label">Tools</dt><dd>SketchUp; Rhino + Grasshopper (reconstruction)</dd>
-    </dl>
-
-    <div class="pf-block pf-gap">
-      <h3>Process</h3>
-      <ol class="pf-steps">
-        <li><span class="pf-label">01 · Site</span><p>[Read the site's natural lines. Describe in your own words.]</p></li>
-        <li><span class="pf-label">02 · Rule</span><p>[The parametric rule behind the roof shape.]</p></li>
-        <li><span class="pf-label">03 · Options</span><p>[How variations were compared.]</p></li>
-        <li><span class="pf-label">04 · Delivery</span><p>[How the design went to drawings and construction.]</p></li>
-      </ol>
-    </div>
-
-    <div class="pf-block pf-main-col pf-gap">
-      <h3>Design intent</h3>
-      <p>The aim was a design that is fluid and dynamic and follows the natural lines of the site, complementing them rather than opposing them with straight lines.</p>
-    </div>
-
-    <div class="pf-block pf-gap">
-      <h3>Computational reconstruction</h3>
-      <p class="pf-note">This section is a <strong>retrospective reconstruction</strong> of the original SketchUp design in Rhino and Grasshopper. It is not how the project was originally designed. Status: [CONFIRM: in progress / complete].</p>
-    </div>
-    <figure class="pf-figure pf-third"><div class="pf-figure__plate"><div class="pf-ph pf-annot">GRASSHOPPER DEFINITION</div></div><figcaption class="pf-figure__caption pf-caption"><span class="pf-label pf-tag pf-tag--reconstruction">Reconstruction</span> Fig. 1.2 — [Caption].</figcaption></figure>
-    <figure class="pf-figure pf-third"><div class="pf-figure__plate"><div class="pf-ph pf-annot">PARAMETRIC MODEL</div></div><figcaption class="pf-figure__caption pf-caption"><span class="pf-label pf-tag pf-tag--reconstruction">Reconstruction</span> Fig. 1.3 — [Caption].</figcaption></figure>
-    <figure class="pf-figure pf-third"><div class="pf-figure__plate"><div class="pf-ph pf-annot">ORIGINAL vs RECONSTRUCTED</div></div><figcaption class="pf-figure__caption pf-caption"><span class="pf-label pf-tag pf-tag--reconstruction">Reconstruction</span> Fig. 1.4 — [Caption].</figcaption></figure>
-
-    <div class="pf-block pf-main-col pf-gap">
-      <h3>What I learned</h3>
-      <p>[Reflection linking this project to your research direction. Add only what you can stand behind.]</p>
-    </div>
-  </div>
-</section>
-
-<!-- 02 -->
-<section id="project-2" class="pf-project" data-section="project-2">
-  <div class="pf-grid">
-    <div class="pf-divider"><span class="pf-divider__n">02</span><span class="pf-label">Project</span></div>
-    <h2 class="pf-project__title">[Project title]</h2>
-    <p class="pf-project__lede">[One or two sentences. Do not state status until confirmed.]</p>
-    <div class="pf-main-col">
-      <figure class="pf-figure">
-        <div class="pf-figure__plate pf-figure__plate--viewer"><div class="pf-ph pf-annot">HERO IMAGE 16:10</div></div>
-        <figcaption class="pf-figure__caption pf-caption"><span class="pf-label pf-tag pf-tag--planned">[CONFIRM]</span> Fig. 2.1 — [Caption].</figcaption>
-      </figure>
-    </div>
-    <dl class="pf-side">
-      <dt class="pf-label">Status</dt><dd>[CONFIRM]</dd>
-      <dt class="pf-label">Type</dt><dd>[CONFIRM]</dd>
-      <dt class="pf-label">Location</dt><dd>[CONFIRM]</dd>
-      <dt class="pf-label">Year</dt><dd>[CONFIRM]</dd>
-      <dt class="pf-label">Role</dt><dd>[CONFIRM]</dd>
-    </dl>
-  </div>
-</section>
-
-<!-- 03 -->
-<section id="project-3" class="pf-project" data-section="project-3">
-  <div class="pf-grid">
-    <div class="pf-divider"><span class="pf-divider__n">03</span><span class="pf-label">Project</span></div>
-    <h2 class="pf-project__title">[Project title]</h2>
-    <p class="pf-project__lede">[One or two sentences.]</p>
-    <div class="pf-main-col">
-      <figure class="pf-figure">
-        <div class="pf-figure__plate pf-figure__plate--viewer"><div class="pf-ph pf-annot">HERO IMAGE 16:10</div></div>
-        <figcaption class="pf-figure__caption pf-caption"><span class="pf-label pf-tag pf-tag--planned">[CONFIRM]</span> Fig. 3.1 — [Caption].</figcaption>
-      </figure>
-    </div>
-    <dl class="pf-side">
-      <dt class="pf-label">Status</dt><dd>[CONFIRM]</dd>
-      <dt class="pf-label">Type</dt><dd>[CONFIRM]</dd>
-      <dt class="pf-label">Location</dt><dd>[CONFIRM]</dd>
-      <dt class="pf-label">Year</dt><dd>[CONFIRM]</dd>
-      <dt class="pf-label">Role</dt><dd>[CONFIRM]</dd>
-    </dl>
-  </div>
-</section>
-
-<!-- RESEARCH -->
-<section id="research" class="pf-project" data-section="research">
-  <div class="pf-grid">
-    <div class="pf-divider"><span class="pf-divider__n">—</span><span class="pf-label">Research direction</span></div>
-    <h2 class="pf-project__title">[Research question, one sentence.]</h2>
-    <div class="pf-main-col">
-      <p class="pf-note">This section describes work that is <strong>planned</strong>, not completed. [CONFIRM: state exactly what exists today.]</p>
-      <p>[Two or three sentences: the MPhil topic, the simulation you plan to run, and how it connects to the Block Research Group's work on form and force.]</p>
-    </div>
-    <dl class="pf-side">
-      <dt class="pf-label">Status</dt><dd><span class="pf-label pf-tag pf-tag--planned">Planned</span></dd>
-      <dt class="pf-label">Group</dt><dd>Architecture and Structures (Block Research Group)</dd>
-    </dl>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about" class="pf-project" data-section="about">
-  <div class="pf-grid">
-    <div class="pf-divider"><span class="pf-divider__n">—</span><span class="pf-label">About</span></div>
-    <div class="pf-main-col"><p>[Short biography: education, MPhil title and institution, location (Sri Lanka). Add only confirmed facts.]</p></div>
-    <div class="pf-side">
-      <p class="pf-label">Education</p>
-      <ul class="pf-list"><li>[Degree · Institution · Year]</li><li>MPhil · [CONFIRM: institution and topic]</li></ul>
-      <p class="pf-label pf-gap">Experience</p>
-      <ul class="pf-list"><li>[Years · Role · Organisation]</li></ul>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="pf-project" data-section="contact">
-  <div class="pf-grid">
-    <div class="pf-divider"><span class="pf-divider__n">—</span><span class="pf-label">Contact</span></div>
-    <div class="pf-main-col"><p class="pf-annot">[email@example.com] · [CV link] · [Profile link]</p></div>
-  </div>
-</section>
+  <style>
+  aside section{padding:20px 22px;border-bottom:1px solid var(--rule)}
+  aside h2{font-size:26px;margin-bottom:6px}
+  aside .sub{color:var(--mute);font-size:14.5px;margin:0 0 14px}
+  .elev{background:var(--paper);border:1px solid var(--rule);padding:6px;color:var(--ink)}
+  .elev svg{display:block;width:100%;height:auto;touch-action:none}
+  .row{display:grid;grid-template-columns:100px minmax(0,1fr) 56px;align-items:center;gap:10px;margin:2px 0}
+  .row label{font:400 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+  .row label b{color:var(--ink);font-weight:500}
+  .row output{font:13px var(--mono);text-align:right}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;cursor:pointer}
+  input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--rule)}
+  input[type=range]::-moz-range-track{height:2px;background:var(--rule)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-7px;border-radius:50%;background:var(--indigo);border:2px solid var(--bg)}
+  input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--indigo);border:2px solid var(--bg)}
+  .tog{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;cursor:pointer}
+  .tog input{width:18px;height:18px;accent-color:var(--indigo)}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--indigo);margin-bottom:10px}
+  .seg button{border:0;background:transparent;height:42px;cursor:pointer;font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--indigo)}
+  .seg button+button{border-left:1px solid var(--indigo)}
+  .seg button[aria-pressed=true]{background:var(--indigo);color:var(--bg)}
+  #copy{height:44px;font-size:12.5px}
+  #copied{font-size:13px;color:var(--mute);margin-top:8px;min-height:1em}
+  textarea{width:100%;font:13px/1.4 var(--mono);background:var(--paper);color:var(--ink);border:1px solid var(--rule);padding:8px;margin-top:8px}
+  </style>
+  <aside>
+    <section>
+      <h2>Teardrop profile</h2>
+      <p class="sub">Drag the gold points to change the 11 profile radii, and the white points to reshape the entrance arch.</p>
+      <div class="elev"><svg id="elev" viewBox="0 0 400 420" aria-label="Front elevation with draggable profile and arch points"></svg></div>
+    </section>
+    <section>
+      <h2>Display</h2>
+      <div class="seg" role="group" aria-label="Colour mode">
+        <button data-m="1" aria-pressed="true">Printability</button><button data-m="0" aria-pressed="false">Thickness</button><button data-m="2" aria-pressed="false">Concrete</button>
+      </div>
+      <label class="tog"><input type="checkbox" id="secOn"> Section cut (half shell)</label>
+      <label class="tog"><input type="checkbox" id="crvOn" checked> Profile curve and control points</label>
+      <label class="tog"><input type="checkbox" id="figOn" checked> Floor slab and scale figure</label>
+      <label class="tog"><input type="checkbox" id="rotOn"> Auto-rotate</label>
+    </section>
+    <section>
+      <h2>Openings</h2>
+      <p class="sub">The entrance arch at the front and the window tubes at the back and sides.</p>
+      <label class="tog"><input type="checkbox" id="archOn" checked> Entrance arch</label>
+      <div id="winToggles"></div>
+    </section>
+    <section>
+      <h2>Wall thickness</h2>
+      <p class="sub">Karamba's variable shell thickness, from the base ring to the top ring. Turn on the section cut to see the wall in profile.</p>
+      <div id="thRows"></div>
+    </section>
+    <section>
+      <button class="btn" id="copy">Copy values for Grasshopper</button>
+      <div id="copied"></div>
+    </section>
+  </aside>
 </main>
 
-<footer class="pf-footer"><div class="pf-grid pf-caption">
-  <span>© [YEAR] Sumuditha Premachandra</span>
-  <span>Provenance tags mark what is original, reconstructed, proposed, published or planned.</span>
-</div></footer>
+<div class="rh"><span>How it is built</span><span>03</span></div>
 
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,44px);margin-bottom:28px}
+.steps div{border-top:1px solid var(--ink);padding:16px 0 26px}
+.steps .lbl{color:var(--rust);font-size:12px}
+.steps h3{font-size:30px;margin:8px 0 8px}
+.steps p{margin:0;color:var(--mute);font-size:15.5px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--rule);padding:22px 0 40px;font:400 12.5px/1.6 var(--mono);letter-spacing:.08em;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+<section class="steps"><div><span class="lbl">Step 01</span><h3>Profile</h3><p>Eleven points sit at fixed heights from −1.5 m to 8.15 m, and each sets a radius. A degree-3 curve is interpolated through them.</p></div><div><span class="lbl">Step 02</span><h3>Revolve</h3><p>The curve is revolved a full 360° around the vertical axis to make the teardrop surface.</p></div><div><span class="lbl">Step 03</span><h3>Entrance arch</h3><p>Seven widths and an apex height form a mirrored arch curve, extruded through the front of the shell to cut the doorway.</p></div><div><span class="lbl">Step 04</span><h3>Windows</h3><p>Four circular tubes, each turned to its own angle, cut the openings at the back and sides.</p></div><div><span class="lbl">Step 05</span><h3>Thickness</h3><p>Karamba3D gives the shell a variable thickness, 27 cm at the base thinning to 12 cm at the top, and analyses it under its own weight.</p></div><div><span class="lbl">Step 06</span><h3>Printability</h3><p>Every face is coloured by its lean from vertical: under 20° prints freely, 20–30° needs care, over 30° risks an overhang.</p></div></section>
+<footer><span>Sumuditha Premachandra · Computational design</span><span>Source: galapagos optimization.gh</span></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
-(function () {
-  var links = document.querySelectorAll('.pf-progress a');
-  var secs = document.querySelectorAll('[data-section]');
-  if (!('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (e.isIntersecting) {
-        links.forEach(function (l) { l.classList.toggle('is-active', l.dataset.s === e.target.dataset.section); });
-      }
-    });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  secs.forEach(function (s) { io.observe(s); });
-})();
+{
+// ---- geometry core (mirrors the Grasshopper definition) ----
+const GH = {
+  profZ: [-1500,-500,500,1500,2500,3500,4500,5500,6500,7500,8150],
+  profR: [3207,3786,4047,4105,3990,3663,3229,2717.514,2171,1625,1275],
+  archZ: [-1500,-500,0,1000,3000,5000,5900],
+  archW: [2710,2952,3018,3047,2719,1586,658],
+  apex: 6380,
+  base: 27, top: 12,
+  tubes: [ // order = cut order in GH (window 1..4)
+    {z:3730,r:750,a:180},{z:540,r:750,a:180},{z:4000,r:450,a:124},{z:4000,r:475,a:236}
+  ]
+};
+
+// natural cubic spline through 2D points, chord-length parameters
+function spline(pts){
+  const n = pts.length, t=[0];
+  for(let i=1;i<n;i++) t.push(t[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])||t[i-1]+1e-6);
+  const coef = d=>{
+    const y=pts.map(p=>p[d]), h=[], a=new Array(n).fill(0), b=new Array(n).fill(0), c=new Array(n).fill(0), r=new Array(n).fill(0), m=new Array(n).fill(0);
+    for(let i=0;i<n-1;i++) h.push(Math.max(t[i+1]-t[i],1e-6));
+    b[0]=1;b[n-1]=1;
+    for(let i=1;i<n-1;i++){a[i]=h[i-1];b[i]=2*(h[i-1]+h[i]);c[i]=h[i];r[i]=6*((y[i+1]-y[i])/h[i]-(y[i]-y[i-1])/h[i-1]);}
+    for(let i=1;i<n;i++){const w=a[i]/b[i-1];b[i]-=w*c[i-1];r[i]-=w*r[i-1];}
+    m[n-1]=r[n-1]/b[n-1];
+    for(let i=n-2;i>=0;i--) m[i]=(r[i]-c[i]*m[i+1])/b[i];
+    return {y,h,m};
+  };
+  const X=coef(0), Y=coef(1), L=t[n-1];
+  function ev(C,i,s,der){
+    const h=C.h[i], A=(t[i+1]-s)/h, B=(s-t[i])/h, m=C.m;
+    if(!der) return A*C.y[i]+B*C.y[i+1]+((A*A*A-A)*m[i]+(B*B*B-B)*m[i+1])*h*h/6;
+    return (C.y[i+1]-C.y[i])/h+(-(3*A*A-1)*m[i]+(3*B*B-1)*m[i+1])*h/6;
+  }
+  return {L, at(s){ // s in [0,L]
+    let i=0; while(i<n-2 && s>t[i+1]) i++;
+    return [ev(X,i,s),ev(Y,i,s),ev(X,i,s,1),ev(Y,i,s,1)];
+  }};
+}
+
+// half-width table of the arch opening as a function of z
+const ARCH_N = 128;
+function archTable(archW, archZ, apex){
+  const pts = archW.map((w,i)=>[w,archZ[i]]).concat([[0,apex]]);
+  const sp = spline(pts), poly=[];
+  for(let k=0;k<=400;k++){const p=sp.at(sp.L*k/400); poly.push([p[0],p[1]]);}
+  let z0=Infinity,z1=-Infinity; poly.forEach(p=>{z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1]);});
+  const tab=new Float32Array(ARCH_N);
+  for(let j=0;j<ARCH_N;j++){
+    const z=z0+(z1-z0)*j/(ARCH_N-1); let w=0;
+    for(let k=0;k<poly.length-1;k++){
+      const a=poly[k],b=poly[k+1];
+      if((z-a[1])*(z-b[1])<=0 && a[1]!==b[1]){const f=(z-a[1])/(b[1]-a[1]); w=Math.max(w,Math.abs(a[0]+f*(b[0]-a[0])));}
+    }
+    tab[j]=w;
+  }
+  return {tab,z0,z1,poly};
+}
+
+function isCut(x,y,z,S){ // Rhino coords, mm
+  if(S.archOn && y<0 && z>=S.arch.z0 && z<=S.arch.z1){
+    const f=(z-S.arch.z0)/(S.arch.z1-S.arch.z0)*(ARCH_N-1), j=Math.min(Math.floor(f),ARCH_N-2), u=f-j;
+    if(Math.abs(x) < S.arch.tab[j]*(1-u)+S.arch.tab[j+1]*u) return true;
+  }
+  for(let i=0;i<S.tubes.length;i++){
+    const T=S.tubes[i]; if(!T.on) continue;
+    const a=T.a*Math.PI/180, dx=Math.sin(a), dy=-Math.cos(a);
+    const t=x*dx+y*dy; if(t<0||t>5000) continue;
+    const s=x*Math.cos(a)+y*Math.sin(a), dz=z-T.z;
+    if(s*s+dz*dz<T.r*T.r) return true;
+  }
+  return false;
+}
+
+
+
+
+// ---------- state ----------
+const KEY='adaraya-shell-v2';
+const fresh=()=>({profR:GH.profR.slice(),archW:GH.archW.slice(),apex:GH.apex,base:GH.base,top:GH.top,archOn:true,win:[true,true,true,true],mode:1,sec:false,crv:true,fig:true,rot:false,solid:true,exag:1});
+let st=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.profR&&s.profR.length===11)st=Object.assign(st,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const $=id=>document.getElementById(id);
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+
+// ---------- controls ----------
+const WIN=['Window 1 · back, high','Window 2 · back, low','Window 3 · side, 124°','Window 4 · side, 236°'];
+function row(id,label,min,max,step,val,unit){
+  return `<div class="row"><label for="${id}">${label}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}o">${fmt(val)}${unit}</output></div>`;
+}
+$('thRows').innerHTML=row('base','<b>base</b> (cm)',12,40,0.5,st.base,'')+row('top','<b>top</b> (cm)',12,30,0.5,st.top,'')+`<label class="tog"><input type="checkbox" id="solidOn" ${st.solid?'checked':''}> Show the wall as a solid</label>`+row('exag','<b>exaggerate</b>',1,4,0.5,st.exag,'×');
+$('winToggles').innerHTML=WIN.map((w,i)=>`<label class="tog"><input type="checkbox" id="win${i}" ${st.win[i]?'checked':''}> ${w}</label>`).join('');
+
+function syncInputs(){
+  $('base').value=st.base;$('baseo').textContent=fmt(st.base,1);
+  $('top').value=st.top;$('topo').textContent=fmt(st.top,1);$('solidOn').checked=st.solid;$('exag').value=st.exag;$('exago').textContent=fmt(st.exag,1)+'×';
+  $('archOn').checked=st.archOn;st.win.forEach((w,i)=>$('win'+i).checked=w);
+  $('secOn').checked=st.sec;$('crvOn').checked=st.crv;$('figOn').checked=st.fig;$('rotOn').checked=st.rot;
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===st.mode));
+}
+
+// ---------- derived geometry ----------
+let prof,arch,S;
+function derive(){
+  prof=spline(st.profR.map((r,i)=>[Math.max(r,1),GH.profZ[i]]));
+  arch=archTable(st.archW,GH.archZ,st.apex);
+  S={archOn:st.archOn,arch,tubes:GH.tubes.map((t,i)=>({...t,on:st.win[i]}))};
+}
+
+// ---------- elevation sketch ----------
+const svg=$('elev'),SV={x0:-5000,x1:5000,z0:-1900,z1:8700};
+const sx=x=>(x-SV.x0)/(SV.x1-SV.x0)*400, sz=z=>420-(z-SV.z0)/(SV.z1-SV.z0)*420;
+const ix=px=>SV.x0+px/400*(SV.x1-SV.x0), iz=py=>SV.z0+(420-py)/420*(SV.z1-SV.z0);
+function thick(z){return st.base+(z+1500)/9650*(st.top-st.base);}
+function drawElev(){
+  const N=160,outR=[],inR=[];
+  for(let k=0;k<=N;k++){const p=prof.at(prof.L*k/N),l=Math.hypot(p[2],p[3])||1,t=thick(p[1])*10;
+    outR.push([p[0],p[1]]);inR.push([p[0]-p[3]/l*t,p[1]+p[2]/l*t]);}
+  const path=(a,m)=>a.map((p,i)=>(i?'L':'M')+sx(m*p[0]).toFixed(1)+' '+sz(p[1]).toFixed(1)).join('');
+  const wall=m=>path(outR,m)+path(inR.slice().reverse(),m).replace('M','L')+'Z';
+  const ar=arch.poly, archD=path(ar,1)+path(ar.slice().reverse(),-1).replace('M','L');
+  let h=`<line x1="0" x2="400" y1="${sz(-1500)}" y2="${sz(-1500)}" stroke="currentColor" opacity=".35"/>`;
+  h+=`<line x1="${sx(0)}" x2="${sx(0)}" y1="6" y2="414" stroke="currentColor" opacity=".2" stroke-dasharray="4 4"/>`;
+  h+=`<path d="${wall(1)}" fill="#e8a400" opacity=".9"/><path d="${wall(-1)}" fill="#e8a400" opacity=".9"/>`;
+  if(st.archOn) h+=`<path d="${archD}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+  h+=`<text x="6" y="${sz(-1500)-5}" font-size="11" font-family="JetBrains Mono,monospace" fill="currentColor" opacity=".7">FLOOR ±0.00</text>`;
+  st.profR.forEach((r,i)=>{h+=`<circle class="pt" data-k="r" data-i="${i}" cx="${sx(r)}" cy="${sz(GH.profZ[i])}" r="7" fill="#f2b600" stroke="#17173b" stroke-width="1.5" style="cursor:ew-resize"/>`;});
+  if(st.archOn){
+    st.archW.forEach((w,i)=>{h+=`<circle class="pt" data-k="w" data-i="${i}" cx="${sx(w)}" cy="${sz(GH.archZ[i])}" r="6" fill="var(--bg)" stroke="currentColor" stroke-width="1.5" style="cursor:ew-resize"/>`;});
+    h+=`<circle class="pt" data-k="a" cx="${sx(0)}" cy="${sz(st.apex)}" r="6" fill="var(--bg)" stroke="currentColor" stroke-width="1.5" style="cursor:ns-resize"/>`;
+  }
+  h+=`<text x="394" y="16" font-size="10.5" font-family="JetBrains Mono,monospace" text-anchor="end" fill="currentColor" opacity=".7">GOLD = PROFILE · WHITE = ARCH</text>`;
+  svg.innerHTML=h;
+}
+let drag=null;
+svg.addEventListener('pointerdown',e=>{const t=e.target.closest('.pt');if(!t)return;drag={k:t.dataset.k,i:+t.dataset.i};svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{
+  if(!drag)return;const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*400,py=(e.clientY-r.top)/r.height*420;
+  const cl=(v,a,b)=>Math.round(Math.min(b,Math.max(a,v)));
+  if(drag.k==='r') st.profR[drag.i]=cl(ix(px),0,10000);
+  else if(drag.k==='w') st.archW[drag.i]=cl(ix(px),0,10000);
+  else st.apex=cl(iz(py),4000,8000);
+  syncInputs();update();
+});
+const endDrag=()=>{if(drag){drag=null;save();}};
+svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);
+
+// ---------- stats ----------
+function stats(){
+  const NU=220,NV=180;let area=0,vol=0,cls=[0,0,0],H=0,Rmax=0;
+  for(let i=0;i<NU;i++){const p=prof.at(prof.L*(i+.5)/NU),l=Math.hypot(p[2],p[3])||1,ds=prof.L/NU*l;
+    Rmax=Math.max(Rmax,p[0]);const lean=Math.asin(Math.min(1,Math.abs(p[2])/l))*180/Math.PI,c=lean<20?0:lean<30?1:2;
+    for(let j=0;j<NV;j++){const th=2*Math.PI*(j+.5)/NV;if(isCut(p[0]*Math.cos(th),p[0]*Math.sin(th),p[1],S))continue;
+      const dA=ds*p[0]*2*Math.PI/NV;area+=dA;vol+=dA*thick(p[1])*10;cls[c]+=dA;}}
+  const z0=Math.min(...GH.profZ),z1=Math.max(...GH.profZ);H=z1-z0;
+  const it=[['Height',fmt(H/1000,2)+' m'],['Max diameter',fmt(2*Rmax/1000,2)+' m'],['Surface',fmt(area/1e6,1)+' m²'],
+    ['Concrete',fmt(vol/1e9,1)+' m³'],['Mass',fmt(vol/1e9*2.34,1)+' t'],['Printable, under 20°',fmt(cls[0]/area*100,0)+'%']];
+  $('stats').innerHTML=it.map((x,i)=>`<div class="${i===5?'k':''}"><b>${x[1]}</b>${x[0]}</div>`).join('');
+}
+
+// ---------- legend ----------
+function legend(){
+  const lo=Math.min(st.base,st.top),hi=Math.max(st.base,st.top);
+  const L=[
+    `<h3>Wall thickness (cm)</h3><div class="ramp"></div><div><span>${fmt(lo,1)}</span><span>${fmt(hi,1)}</span></div>`,
+    `<h3>Printability: lean from vertical</h3><div class="sw"><i style="background:#30b873"></i>under 20° · prints freely</div><div class="sw"><i style="background:#f5c533"></i>20–30° · needs care</div><div class="sw"><i style="background:#d6452b"></i>over 30° · overhang risk</div>`,
+    `<h3>Concrete</h3><div style="color:var(--mute)">Shown with 20 mm print layers</div>`];
+  $('legend').innerHTML=L[st.mode];
+}
+
+// ---------- 3D ----------
+let ready=false,mesh,geo,geoIn,inner,matSolid,rims,walls,U,crvLine,crvPts=[],slab,fig,renderer,scene,camera,controls,secPlane;
+const NU=240,NV=192;
+function init3D(){
+  if(!window.THREE||!THREE.OrbitControls){$('loading').textContent='The 3D library could not load. Check your connection and reload.';return;}
+  const stage=$('stage');
+  renderer=new THREE.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.outputEncoding=THREE.sRGBEncoding;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.localClippingEnabled=true;
+  stage.prepend(renderer.domElement);$('loading').remove();
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(35,1,0.5,200);
+  controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,3,0);controls.maxPolarAngle=Math.PI*0.52;controls.autoRotateSpeed=1.2;
+  setView('persp');
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8a8378,0.75));
+  const sun=new THREE.DirectionalLight(0xffffff,0.95);sun.position.set(9,16,11);sun.castShadow=true;
+  sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-9,right:9,top:12,bottom:-6,near:1,far:50});sun.shadow.bias=-0.0025;sun.shadow.normalBias=0.04;
+  scene.add(sun);
+  const back=new THREE.DirectionalLight(0xfff3dd,0.3);back.position.set(-10,6,-8);scene.add(back);
+  const gnd=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.MeshStandardMaterial({color:0xffffff,roughness:1}));
+  gnd.rotation.x=-Math.PI/2;gnd.position.y=-1.53;gnd.receiveShadow=true;gnd.name='gnd';scene.add(gnd);
+
+  secPlane=new THREE.Plane(new THREE.Vector3(-1,0,0),0);
+  U={uArch:{value:new Float32Array(ARCH_N)},uArchZ:{value:new THREE.Vector2()},uArchOn:{value:1},
+     uTube:{value:[0,1,2,3].map(()=>new THREE.Vector4())},uMode:{value:0},uBase:{value:27},uTop:{value:12},uLeg:{value:new THREE.Vector2(12,27)}};
+  const pars=`uniform float uArch[${ARCH_N}];uniform vec2 uArchZ;uniform float uArchOn;uniform vec4 uTube[4];varying vec3 vRp;
+  bool cutAt(vec3 p){
+    if(uArchOn>0.5&&p.y<0.0&&p.z>=uArchZ.x-5.0&&p.z<=uArchZ.y){float f=clamp((p.z-uArchZ.x)/(uArchZ.y-uArchZ.x),0.0,1.0)*${ARCH_N-1}.0;int j=int(min(floor(f),${ARCH_N-2}.0));float u=f-float(j);if(abs(p.x)<mix(uArch[j],uArch[j+1],u))return true;}
+    for(int i=0;i<4;i++){vec4 T=uTube[i];if(T.w<0.5)continue;vec2 d=vec2(sin(T.z),-cos(T.z));float t=dot(p.xy,d);if(t<0.0||t>5000.0)continue;float s=dot(p.xy,vec2(cos(T.z),sin(T.z)));float dz=p.z-T.x;if(s*s+dz*dz<T.y*T.y)return true;}
+    return false;}
+  `;
+  const patch=(sh,full,cut=true)=>{
+    Object.assign(sh.uniforms,U);
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 rp;varying vec3 vRp;'+(full?'attribute float tilt;varying float vTilt;':''))
+      .replace('#include <begin_vertex>','#include <begin_vertex>\nvRp=rp;'+(full?'vTilt=tilt;':''));
+    sh.fragmentShader=sh.fragmentShader.replace('#include <clipping_planes_pars_fragment>','#include <clipping_planes_pars_fragment>\n'+pars+(full?'varying float vTilt;uniform float uMode;uniform float uBase;uniform float uTop;uniform vec2 uLeg;':''))
+      .replace('#include <clipping_planes_fragment>',(cut?'if(cutAt(vRp))discard;\n':'')+'#include <clipping_planes_fragment>');
+    if(full) sh.fragmentShader=sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );',`
+      vec3 col;
+      if(uMode<0.5){float th=mix(uBase,uTop,clamp((vRp.z+1500.0)/9650.0,0.0,1.0));float s=uLeg.y>uLeg.x?clamp((th-uLeg.x)/(uLeg.y-uLeg.x),0.0,1.0):0.5;
+        col=s<0.33?mix(vec3(1.0,0.992,0.95),vec3(1.0,0.9,0.5),s/0.33):s<0.66?mix(vec3(1.0,0.9,0.5),vec3(1.0,0.78,0.0),(s-0.33)/0.33):mix(vec3(1.0,0.78,0.0),vec3(0.91,0.64,0.0),(s-0.66)/0.34);}
+      else if(uMode<1.5){col=vTilt<20.0?vec3(0.19,0.72,0.45):vTilt<30.0?vec3(0.96,0.77,0.2):vec3(0.84,0.27,0.17);}
+      else{col=vec3(0.74,0.72,0.68);float q=vRp.z/20.0;float w=fwidth(q);col*=1.0-0.09*(0.5+0.5*cos(6.2832*q))*clamp(1.0-w*2.0,0.0,1.0);}
+      col=pow(col,vec3(2.2));if(!gl_FrontFacing)col*=0.8;
+      vec4 diffuseColor=vec4(col,opacity);`);
+  };
+  const mat=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:0.82,metalness:0,clippingPlanes:[]});
+  mat.onBeforeCompile=sh=>patch(sh,true);
+  const dmat=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,side:THREE.DoubleSide,clippingPlanes:[]});
+  dmat.onBeforeCompile=sh=>patch(sh,false);
+  geo=new THREE.BufferGeometry();
+  const nv=(NU+1)*(NV+1);
+  geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(nv*3),3));
+  geo.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(nv*3),3));
+  geo.setAttribute('rp',new THREE.BufferAttribute(new Float32Array(nv*3),3));
+  geo.setAttribute('tilt',new THREE.BufferAttribute(new Float32Array(nv),1));
+  const idx=[];
+  for(let i=0;i<NU;i++)for(let j=0;j<NV;j++){const a=i*(NV+1)+j,b=a+NV+1,c=a+1,d=b+1;idx.push(a,c,b,c,d,b);}
+  geo.setIndex(idx);
+  mesh=new THREE.Mesh(geo,mat);mesh.customDepthMaterial=dmat;mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=false;scene.add(mesh);
+  geoIn=new THREE.BufferGeometry();['position','normal','rp','tilt'].forEach(a=>geoIn.setAttribute(a,geo.attributes[a].clone()));
+  const idx2=[];for(let i=0;i<idx.length;i+=3)idx2.push(idx[i],idx[i+2],idx[i+1]);geoIn.setIndex(idx2);
+  inner=new THREE.Mesh(geoIn,mat);inner.customDepthMaterial=dmat;inner.castShadow=true;inner.receiveShadow=true;inner.frustumCulled=false;scene.add(inner);
+  matSolid=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:0.82,metalness:0,clippingPlanes:[]});matSolid.onBeforeCompile=sh=>patch(sh,true,false);
+  rims=new THREE.Mesh(new THREE.BufferGeometry(),mat);rims.customDepthMaterial=dmat;rims.castShadow=true;rims.frustumCulled=false;scene.add(rims);
+  walls=new THREE.Mesh(new THREE.BufferGeometry(),matSolid);walls.castShadow=true;walls.frustumCulled=false;scene.add(walls);
+
+  crvLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0x15171a}));scene.add(crvLine);
+  const sg=new THREE.SphereGeometry(0.09,16,12),sm=new THREE.MeshBasicMaterial({color:0xe0a800});
+  for(let i=0;i<11;i++){const s=new THREE.Mesh(sg,sm);scene.add(s);crvPts.push(s);}
+
+  const cm=new THREE.MeshStandardMaterial({color:0xcfcac2,roughness:0.9});
+  slab=new THREE.Mesh(new THREE.CylinderGeometry(1,1,0.15,96),cm);slab.castShadow=slab.receiveShadow=true;scene.add(slab);
+  fig=new THREE.Group();const fm=new THREE.MeshStandardMaterial({color:0x2b3a4a,roughness:0.7});
+  const part=(g,x,y,z)=>{const m=new THREE.Mesh(g,fm);m.position.set(x,y,z);m.castShadow=true;fig.add(m);};
+  part(new THREE.CapsuleGeometry(0.075,0.72,4,10),-0.1,0.44,0);part(new THREE.CapsuleGeometry(0.075,0.72,4,10),0.1,0.44,0);
+  part(new THREE.CapsuleGeometry(0.19,0.36,4,12),0,1.12,0);part(new THREE.SphereGeometry(0.12,16,12),0,1.53,0);
+  part(new THREE.CapsuleGeometry(0.055,0.55,4,8),-0.27,1.08,0);part(new THREE.CapsuleGeometry(0.055,0.55,4,8),0.27,1.08,0);
+  fig.position.set(-0.9,-1.35,0.6);scene.add(fig);
+
+  new ResizeObserver(resize).observe(stage);resize();
+  ready=true;update();
+  renderer.setAnimationLoop(()=>{controls.autoRotate=st.rot;controls.update();renderer.render(scene,camera);});
+}
+function resize(){if(!renderer)return;const s=$('stage'),w=s.clientWidth,h=s.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+function setView(v){
+  const T={persp:[12.5,7,17.5],front:[0,3.2,23],side:[23,3.2,0],back:[0,3.2,-23],top:[0.01,26,0.01]}[v];
+  camera.position.set(...T);controls.target.set(0,3.2,0);controls.update();
+}
+document.querySelectorAll('.views button').forEach(b=>b.addEventListener('click',()=>{if(ready)setView(b.dataset.v);}));
+
+function build3D(){
+  const P=geo.attributes.position.array,N=geo.attributes.normal.array,R=geo.attributes.rp.array,Tl=geo.attributes.tilt.array;
+  const cs=[],sn=[];for(let j=0;j<=NV;j++){const t=2*Math.PI*j/NV;cs.push(Math.cos(t));sn.push(Math.sin(t));}
+  for(let i=0;i<=NU;i++){
+    const p=prof.at(prof.L*i/NU),l=Math.hypot(p[2],p[3])||1,nr=p[3]/l,nz=-p[2]/l,lean=Math.asin(Math.min(1,Math.abs(nz)))*180/Math.PI;
+    for(let j=0;j<=NV;j++){const k=i*(NV+1)+j,x=p[0]*cs[j],y=p[0]*sn[j];
+      P[k*3]=x/1000;P[k*3+1]=p[1]/1000;P[k*3+2]=-y/1000;
+      N[k*3]=nr*cs[j];N[k*3+1]=nz;N[k*3+2]=-nr*sn[j];
+      R[k*3]=x;R[k*3+1]=y;R[k*3+2]=p[1];Tl[k]=lean;}
+  }
+  ['position','normal','rp','tilt'].forEach(a=>geo.attributes[a].needsUpdate=true);
+  // ---- solid wall: inner surface at the same heights, offset so the normal thickness is t ----
+  const sc=st.exag,ZS=[],RO=[],RI=[];
+  const Pi=geoIn.attributes.position.array,Ri=geoIn.attributes.rp.array,Ni=geoIn.attributes.normal.array,Ti=geoIn.attributes.tilt.array;
+  for(let i=0;i<=NU;i++){
+    const p=prof.at(prof.L*i/NU),l=Math.hypot(p[2],p[3])||1,nr=p[3]/l,t=thick(p[1])*10*sc,ri=Math.max(p[0]-t/Math.max(nr,0.25),1);
+    ZS.push(p[1]);RO.push(p[0]);RI.push(ri);
+    for(let j=0;j<=NV;j++){const k=i*(NV+1)+j,x=ri*cs[j],y=ri*sn[j];
+      Pi[k*3]=x/1000;Pi[k*3+1]=p[1]/1000;Pi[k*3+2]=-y/1000;Ri[k*3]=x;Ri[k*3+1]=y;Ri[k*3+2]=p[1];
+      Ni[k*3]=-N[k*3];Ni[k*3+1]=-N[k*3+1];Ni[k*3+2]=-N[k*3+2];Ti[k]=Tl[k];}
+  }
+  ['position','normal','rp','tilt'].forEach(a=>geoIn.attributes[a].needsUpdate=true);
+  const rAt=z=>{if(z<ZS[0]||z>ZS[NU])return null;let a=0,b=NU;while(b-a>1){const m=(a+b)>>1;if(ZS[m]<=z)a=m;else b=m;}
+    const f=(z-ZS[a])/((ZS[b]-ZS[a])||1);return [RO[a]+f*(RO[b]-RO[a]),RI[a]+f*(RI[b]-RI[a])];};
+  const mk=(pos)=>{const g=new THREE.BufferGeometry(),n=pos.length/3,P3=new Float32Array(pos.length),T1=new Float32Array(n);
+    for(let k=0;k<n;k++){P3[k*3]=pos[k*3]/1000;P3[k*3+1]=pos[k*3+2]/1000;P3[k*3+2]=-pos[k*3+1]/1000;}
+    g.setAttribute('position',new THREE.BufferAttribute(P3,3));g.setAttribute('rp',new THREE.BufferAttribute(new Float32Array(pos),3));
+    g.setAttribute('tilt',new THREE.BufferAttribute(T1,1));g.computeVertexNormals();return g;};
+  const quad=(A,a,b,c,d)=>A.push(...a,...b,...c,...b,...d,...c);
+  // rims (base + top rings) and section caps: cut by the arch and windows like the shell
+  const rp=[];
+  [0,NU].forEach(i=>{for(let j=0;j<NV;j++){const o0=[RO[i]*cs[j],RO[i]*sn[j],ZS[i]],o1=[RO[i]*cs[j+1],RO[i]*sn[j+1],ZS[i]],i0=[RI[i]*cs[j],RI[i]*sn[j],ZS[i]],i1=[RI[i]*cs[j+1],RI[i]*sn[j+1],ZS[i]];quad(rp,o0,i0,o1,i1);}});
+  if(st.sec)[1,-1].forEach(sg=>{for(let i=0;i<NU;i++){quad(rp,[-2,-sg*RO[i],ZS[i]],[-2,-sg*RI[i],ZS[i]],[-2,-sg*RO[i+1],ZS[i+1]],[-2,-sg*RI[i+1],ZS[i+1]]);}});
+  rims.geometry.dispose();rims.geometry=mk(rp);
+  // walls along the arch and window edges (the cut faces)
+  const wp=[];
+  if(st.archOn){const ap=arch.poly;[1,-1].forEach(sg=>{for(let k=0;k<ap.length-1;k++){
+    const e=[ap[k],ap[k+1]].map(q=>{const x=Math.abs(q[0]),R2=rAt(q[1]);if(!R2)return null;
+      return [[sg*x,-Math.sqrt(Math.max(R2[0]*R2[0]-x*x,0)),q[1]],[sg*x,-Math.sqrt(Math.max(R2[1]*R2[1]-x*x,0)),q[1]]];});
+    if(e[0]&&e[1])quad(wp,e[0][0],e[0][1],e[1][0],e[1][1]);}});}
+  S.tubes.forEach(T=>{if(!T.on)return;const a=T.a*Math.PI/180,d=[Math.sin(a),-Math.cos(a)],pp=[Math.cos(a),Math.sin(a)],M=72,ring=[];
+    for(let k=0;k<=M;k++){const f=2*Math.PI*k/M,s=T.r*Math.cos(f),z=T.z+T.r*Math.sin(f),R2=rAt(z);
+      if(!R2||Math.abs(s)>=R2[0]){ring.push(null);continue;}
+      const to=Math.sqrt(R2[0]*R2[0]-s*s),ti=Math.sqrt(Math.max(R2[1]*R2[1]-s*s,0));
+      ring.push([[to*d[0]+s*pp[0],to*d[1]+s*pp[1],z],[ti*d[0]+s*pp[0],ti*d[1]+s*pp[1],z]]);}
+    for(let k=0;k<M;k++)if(ring[k]&&ring[k+1])quad(wp,ring[k][0],ring[k][1],ring[k+1][0],ring[k+1][1]);});
+  walls.geometry.dispose();walls.geometry=mk(wp);
+  inner.visible=rims.visible=walls.visible=st.solid;
+  U.uArch.value.set(arch.tab);U.uArchZ.value.set(arch.z0,arch.z1);U.uArchOn.value=st.archOn?1:0;
+  S.tubes.forEach((t,i)=>U.uTube.value[i].set(t.z,t.r,t.a*Math.PI/180,t.on?1:0));
+  U.uMode.value=st.mode;U.uBase.value=st.base;U.uTop.value=st.top;U.uLeg.value.set(Math.min(st.base,st.top),Math.max(st.base,st.top));
+  const cp=st.sec?[secPlane]:[];mesh.material.clippingPlanes=cp;mesh.customDepthMaterial.clippingPlanes=cp;matSolid.clippingPlanes=cp;
+  const pts=[];for(let k=0;k<=200;k++){const p=prof.at(prof.L*k/200);pts.push(new THREE.Vector3(p[0]/1000+0.02,p[1]/1000,0));}
+  crvLine.geometry.setFromPoints(pts);crvLine.visible=st.crv;
+  crvPts.forEach((s,i)=>{s.position.set(st.profR[i]/1000+0.02,GH.profZ[i]/1000,0);s.visible=st.crv;});
+  let r0=st.profR[0];for(let k=0;k<=400;k++){const p=prof.at(prof.L*k/400);if(p[1]>=0){r0=p[0];break;}}
+  const rs=Math.max(0.2,(RI[0]-40)/1000);slab.scale.set(rs,1,rs);slab.position.y=-1.5+0.075;fig.position.y=-1.5+0.15;slab.visible=fig.visible=st.fig;
+  const dark=false;
+  const bg=new THREE.Color(0xebe7dc);scene.background=bg;scene.fog=new THREE.Fog(bg,22,48);scene.getObjectByName('gnd').material.color.set(0xdcd7ca);
+  crvLine.material.color.set(0x17173b);
+}
+
+// ---------- update loop ----------
+let pending=false;
+function update(){
+  if(pending)return;pending=true;
+  requestAnimationFrame(()=>{pending=false;derive();drawElev();stats();legend();if(ready)build3D();});
+}
+
+// ---------- events ----------
+document.querySelector('aside').addEventListener('input',e=>{
+  const t=e.target,id=t.id,v=+t.value;
+  if(/^r\d+$/.test(id))st.profR[+id.slice(1)]=v;
+  else if(/^w\d+$/.test(id))st.archW[+id.slice(1)]=v;
+  else if(id==='apex')st.apex=v;else if(id==='base')st.base=v;else if(id==='top')st.top=v;
+  else if(id==='solidOn')st.solid=t.checked;else if(id==='exag')st.exag=v;else if(id==='archOn')st.archOn=t.checked;else if(/^win\d$/.test(id))st.win[+id.slice(3)]=t.checked;
+  else if(id==='secOn')st.sec=t.checked;else if(id==='crvOn')st.crv=t.checked;else if(id==='figOn')st.fig=t.checked;else if(id==='rotOn')st.rot=t.checked;
+  else return;
+  const o=$(id+'o');if(o)o.textContent=id==='exag'?fmt(v,1)+'×':fmt(v,(id==='base'||id==='top')?1:0);
+  save();update();
+});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{st.mode=+b.dataset.m;syncInputs();save();update();}));
+$('reset').addEventListener('click',()=>{const keep={mode:st.mode,sec:st.sec,crv:st.crv,fig:st.fig,rot:st.rot,solid:st.solid,exag:st.exag};st=Object.assign(fresh(),keep);syncInputs();save();update();$('copied').textContent='Back to the Grasshopper values.';document.getElementById('model').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+$('copy').addEventListener('click',async()=>{
+  const txt=`Profile radii r1–r11 (mm): ${st.profR.join(', ')}\nArch w1–w7 (mm): ${st.archW.join(', ')}\nArch apex (mm): ${st.apex}\nThickness: base ${st.base} cm, top ${st.top} cm\nArch cut: ${st.archOn?'on':'off'} · Windows on: ${st.win.map((w,i)=>w?i+1:null).filter(Boolean).join(', ')||'none'}`;
+  try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied. Paste the numbers into the Grasshopper sliders.';}
+  catch(e){$('copied').innerHTML='Copying is blocked here, so select the text below:';const ta=document.createElement('textarea');ta.rows=5;ta.value=txt;$('copied').appendChild(ta);ta.select();}
+});
+
+syncInputs();update();
+if(document.readyState==='complete')init3D();else window.addEventListener('load',init3D);
+}
 </script>
 </body>
 </html>
