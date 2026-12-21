@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useProgress } from '@react-three/drei'
 import { useUI, J } from '../store'
 import { startSound, setSound } from '../lib/sound'
+import { loadRealMap } from '../lib/realmap'
 
 // Loader with a counting percentage, then a START gate, as in the reference site.
 export function Loader() {
@@ -26,6 +27,7 @@ export function Loader() {
   const ready = count >= 100
   const start = () => {
     startSound(); setSound(useUI.getState().sound)
+    loadRealMap().catch(() => {})
     J.flash = 1.15
     set({ started: true })
     setTimeout(() => setGone(true), 900)

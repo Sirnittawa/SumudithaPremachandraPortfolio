@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { J, useUI } from '../store'
 import { STOPS } from '../stops'
 import { PERSON, PAPERS } from '../content'
@@ -7,6 +7,7 @@ import { Sliders } from './Sliders'
 import { Nodes } from './Nodes'
 import { HeatPanel } from './HeatPanel'
 import { cabanaStage } from '../scenes/Cabana'
+import { CREDIT, loadRealMap } from '../lib/realmap'
 
 const clamp = (x) => Math.min(1, Math.max(0, x))
 
@@ -141,6 +142,13 @@ function ContactCard() {
   )
 }
 
+function MapCredit() {
+  const scene = useUI((s) => s.scene)
+  const [ok, setOk] = useState(false)
+  useEffect(() => { loadRealMap().then(() => setOk(true)).catch(() => {}) }, [])
+  return scene === 'map' && ok ? <p className="credit">{CREDIT}</p> : null
+}
+
 export function Overlays({ canvasWrap }) {
   const started = useUI((s) => s.started)
   return (
@@ -150,6 +158,7 @@ export function Overlays({ canvasWrap }) {
       {started && <Sliders />}
       {started && <Nodes />}
       {started && <HeatPanel />}
+      {started && <MapCredit />}
     </div>
   )
 }

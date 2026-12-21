@@ -54,6 +54,7 @@ button { font: inherit; color: inherit; }
 .name h1 { margin: 0; font: 500 clamp(34px, 6vw, 78px)/1 var(--head); letter-spacing: .04em; }
 .name .ch { display: inline-block; transform-origin: 50% 100%; transition: color .3s; }
 .name p { margin: 14px 0 0; font: 400 clamp(11px, 1.3vw, 15px) var(--body); letter-spacing: .6em; text-transform: lowercase; opacity: .85; }
+.credit { position: fixed; right: 16px; bottom: calc(5.5vh + 6px); z-index: 14; margin: 0; max-width: 60vw; text-align: right; font-size: 10px; color: rgba(255,255,255,.85); text-shadow: 0 1px 3px rgba(0,0,0,.6); }
 .hint { position: fixed; left: 26px; bottom: 26px; z-index: 14; font: 500 10px var(--head); letter-spacing: .25em; text-transform: uppercase; color: #fff; border: 1px solid rgba(255,255,255,.7); padding: 6px 10px; border-radius: 4px; transition: opacity .6s; }
 
 /* ---------- stop text ---------- */
